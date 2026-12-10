@@ -13,6 +13,15 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 6. `fix(a11y)…` — aria-label del enlace de ayuda de la FAQ coherente con el texto visible; este PROGRESS.md.
 7. `perf(hero)…` — la foto real del hero (img1) se sirve desde el propio dominio en WebP (480–1920 px) para bajar el LCP móvil.
 
+## Segunda ronda (10 dic 2026, pedida por NEXUS tras verificar 408b491)
+- **Rendimiento:** fuentes autoalojadas en `public/fonts/*.woff2` (subset latino/español: Anton 8 KB, Manrope 400–800 ≈12 KB c/u, Caveat solo «BAR» 3 KB), `font-display: swap`, precarga de Anton y Manrope 400, y fuentes de respaldo con métricas ajustadas («Anton Fallback» size-adjust 69,4 % / ascent 169,6 % / descent 47,4 %; «Manrope Fallback» 102,1 % / 104,4 % / 29,4 %). Causa real del LCP simulado alto: las imágenes SVG de las tarjetas de escritorio de Experiencias (`<image href>` no admite `loading=lazy`) se descargaban en móvil aunque estaban ocultas (~260 KB antes del LCP); ahora el `href` se asigna por JS solo a partir de 1024 px. Medición local simulada: de 89 (LCP 3,7 s) a 98 (LCP 2,4 s).
+- **Peso:** main compila a 3.557.492 bytes **solo con `PUBLIC_CLOUDINARY_CLOUD_NAME=dca8ngh11`** (sin esa variable la build de main falla en `.prerender`; en Cloudflare está configurada). Develop: 5.224.386 → 1.940.423 bytes. Se borraron: favicon.svg (1,5 MB), og-default.jpg (0,9 MB), logo-transparent.png (0,5 MB), 3 fuentes sin uso y los .woff de fontsource; `config.defaultOgImage` ahora apunta al og JPG nuevo.
+- **Carta:** pestañas en cuadrícula 2×2 hasta 1023 px y en fila desde 1024 px; se revisaron 360, 390, 600 y 820 px (ninguna queda fuera de pantalla).
+- **WhatsApp flotante:** más pequeño en celular (44 px) y oculto en celular mientras están a la vista Carta, Calculadora y Reservas (esas secciones tienen sus propios botones de WhatsApp).
+- **Video del lightbox:** 9:16 ocupa `100dvh − 88 px` (CSS añadido a `public/css/glightbox.min.css`).
+- **Reservas:** «1 persona» / «N personas» en selector, mensaje de WhatsApp y pantalla de éxito; los lunes no se pueden elegir (tachados, `aria-disabled`, aviso en el calendario y validación); 1 a 10 + «10+»; `#reservas` con `z-20` porque la lista de horas quedaba tapada por la sección siguiente.
+- **JSON-LD:** Menu con sección «Otras bebidas» (agua $3.000, Gatorade $5.000). Meta description idéntica a la de producción.
+
 ## Pendiente
 - OK de Oscar para llevar develop a main (no hecho: requiere aprobación explícita).
 - Ajustes de espaciado finos según revisión visual de Oscar.
@@ -27,6 +36,8 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - Hero: copia local en WebP de img1_wfnleb (misma foto real de Cloudinary) porque desde Cloudinary el LCP móvil quedaba en 3,7–4,3 s; el resto de fotos y el video siguen saliendo de Cloudinary.
 
 ## Dudas para Oscar
+- (Pendiente de Oscar, NO tocado) botellitas ilustradas de la calculadora y foto de la bolirana.
+- Se borró `og-default.jpg`: si alguien tiene guardada la URL antigua de la imagen social de producción, tras el merge dejaría de existir (el og:image nuevo es `/images/og/og-la-locura-bar.jpg`).
 - No hay foto real de la mesa de bolirana: la tarjeta «La revancha se juega aquí» usa la foto de la entrada de noche (img2). ¿Hay foto real de la bolirana?
 - «Vení al parche» está en producción (tarjeta del hero de main), no en develop; en develop no hay voseo. Si se corrige producción, sería «Ven al parche».
 - Reservas: producción ofrecía 1–8, 10 y «10+» (faltaba 9). Se dejó 1–10 + «10+».
