@@ -1,0 +1,117 @@
+---
+// Galería real del bar (recuperada de producción): 5 fotos + 1 video de Cloudinary y cifras +8 / 6 / 2024.
+import { ABOUT_GALLERY } from '../../data/content';
+import { cldImage, cldSrcset, cldVideo } from '../../data/media';
+
+const stats = [
+  { n: '+8', l: 'Referencias de cerveza' },
+  { n: '6', l: 'Días abiertos' },
+  { n: '2024', l: 'Año de apertura' },
+];
+
+const gridClasses: Record<number, string> = {
+  0: 'col-span-2 row-span-2',
+  1: 'col-span-1 row-span-1',
+  2: 'col-span-1 row-span-2',
+  3: 'col-span-1 row-span-2 md:row-span-2',
+  4: 'col-span-1 row-span-1 lg:col-span-2',
+  5: 'col-span-2 row-span-1 md:col-span-1 lg:col-span-1',
+};
+---
+
+<section
+  id="galeria"
+  class="relative bg-background text-text py-16 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-12 border-b border-line/40"
+  aria-labelledby="galeria-title"
+>
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-8 sm:mb-10 max-w-2xl">
+      <span class="block font-body text-xs sm:text-sm font-bold tracking-[0.22em] text-secondary uppercase mb-2 sm:mb-3">
+        ASÍ ES LA LOCURA
+      </span>
+      <h2 id="galeria-title" class="font-display tracking-tight leading-[0.88] uppercase text-4xl sm:text-5xl lg:text-6xl">
+        <span class="text-white">UN BAR </span><span class="text-primary">SIN PRETENSIONES.</span>
+      </h2>
+      <p class="font-body text-sm sm:text-base lg:text-lg text-white/80 mt-4 leading-relaxed text-pretty">
+        Somos un bar local en Villavicencio creado para disfrutar buena música, bailar, tomar cerveza fría, jugar bolirana, ver fútbol en pantalla gigante y pasarla relajado.
+      </p>
+    </div>
+
+    <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[140px] sm:auto-rows-[170px] lg:auto-rows-[190px] gap-2 sm:gap-3 lg:gap-4" role="list">
+      {ABOUT_GALLERY.map((item) => {
+        const isVideo = item.type === 'video';
+        const thumbId = item.posterPublicId ?? item.publicId;
+        const href = isVideo ? cldVideo(item.publicId) : cldImage(item.publicId, { w: 1600 });
+        return (
+          <li class={gridClasses[item.gridPosition] ?? 'col-span-1 row-span-1'}>
+            <a
+              href={href}
+              data-lightbox="about-gallery"
+              data-type={isVideo ? 'video' : 'image'}
+              class="group relative block w-full h-full overflow-hidden rounded-xl border border-white/10 bg-surface hover:border-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors"
+              aria-label={isVideo ? `Ver video: ${item.alt}` : `Ampliar foto: ${item.alt}`}
+            >
+              <img
+                src={cldImage(thumbId, { w: 800, h: 600 })}
+                srcset={cldSrcset(thumbId, [400, 800], 0.75)}
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                alt={item.alt}
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+              />
+              {isVideo && (
+                <span class="absolute inset-0 flex items-center justify-center bg-black/30" aria-hidden="true">
+                  <span class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg">
+                    <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                </span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <dl class="grid grid-cols-3 border-y border-white/15 mt-8 sm:mt-10">
+      {stats.map((s, i) => (
+        <div class={`py-5 sm:py-7 px-2 text-center ${i < stats.length - 1 ? 'border-r border-white/15' : ''}`}>
+          <dt class="sr-only">{s.l}</dt>
+          <dd class="font-display text-4xl sm:text-5xl lg:text-6xl text-secondary leading-none">{s.n}</dd>
+          <dd class="font-body text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-white/70 mt-2" aria-hidden="true">{s.l}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<script>
+  // GLightbox diferido (igual que producción): solo se carga al interactuar.
+  const galleryLinks = document.querySelectorAll<HTMLAnchorElement>('[data-lightbox="about-gallery"]');
+  if (galleryLinks.length) {
+    let instance: { open: (opts?: unknown) => void; openAt: (i: number) => void } | null = null;
+    const init = async () => {
+      if (instance) return instance;
+      if (!document.querySelector('link[href="/css/glightbox.min.css"]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/css/glightbox.min.css';
+        document.head.appendChild(link);
+      }
+      const { default: GLightbox } = await import('glightbox');
+      const elements = Array.from(galleryLinks).map((a) => ({ href: a.href, type: a.dataset.type === 'video' ? 'video' : 'image' }));
+      instance = GLightbox({ elements: elements as never, touchNavigation: true, loop: true, autoplayVideos: true }) as never;
+      return instance;
+    };
+    galleryLinks.forEach((link, index) => {
+      link.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const lb = await init();
+        lb?.openAt(index);
+      });
+      link.addEventListener('pointerenter', () => { void init(); }, { once: true, passive: true });
+    });
+  }
+</script>

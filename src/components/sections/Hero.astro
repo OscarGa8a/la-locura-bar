@@ -2,6 +2,11 @@
 import { SITE_CONFIG } from '../../data/siteConfig';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import { REAL_PHOTOS, cldImage, cldSrcset } from '../../data/media';
+
+const heroId = REAL_PHOTOS.interiorPantalla;
+const heroMobileSrcset = cldSrcset(heroId, [480, 640, 828], 1137 / 640);
+const heroDesktopSrcset = cldSrcset(heroId, [960, 1280, 1600, 1920]);
 ---
 
 <section
@@ -11,14 +16,17 @@ import Icon from '../ui/Icon.astro';
 >
   <!-- Background Image: Rich photographic warmth matching mockups -->
   <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+    <!-- Foto real del bar (Cloudinary, la misma que usa producción en la galería) -->
     <picture>
-      <source media="(max-width: 768px)" srcset="/images/v2/hero-mobile.webp" width="640" height="1137" />
+      <source media="(max-width: 768px)" srcset={heroMobileSrcset} sizes="100vw" width="640" height="1137" />
       <img
-        src="/images/v2/hero-desktop.webp"
-        alt="Interior de La Locura Bar en Villavicencio durante la noche"
-        width="1280"
-        height="720"
-        class="w-full h-full object-cover object-center md:object-right"
+        src={cldImage(heroId, { w: 1280 })}
+        srcset={heroDesktopSrcset}
+        sizes="100vw"
+        alt="Interior de La Locura Bar en Villavicencio con clientes viendo un partido en la pantalla gigante."
+        width="1600"
+        height="1200"
+        class="w-full h-full object-cover object-center"
         fetchpriority="high"
         loading="eager"
         decoding="async"

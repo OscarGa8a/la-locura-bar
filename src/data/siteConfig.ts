@@ -1,5 +1,6 @@
 import { buildWhatsAppGeneralUrl } from '../utils/whatsapp';
 import { socialNetworks } from './social-networks';
+import { REAL_PHOTOS, cldImage } from './media';
 
 export interface NavItem {
   label: string;
@@ -59,7 +60,7 @@ export const SITE_CONFIG = {
     ogTitle: 'La Locura Bar · El parche empieza aquí',
     ogDescription:
       'Bolirana, música, cerveza fría y parche en el barrio Embudo, Villavicencio. Descubre la carta, calcula tu cuenta y conoce cómo llegar.',
-    ogImage: '/images/v2/hero-desktop.png',
+    ogImage: '/images/og/og-la-locura-bar.jpg',
     siteUrl: 'https://lalocurabar.com.co',
   },
 
@@ -97,8 +98,8 @@ export const SITE_CONFIG = {
       label: 'Ver la carta',
       href: '#carta',
     },
-    imageDesktop: '/images/v2/hero-desktop.webp',
-    imageMobile: '/images/v2/hero-mobile.webp',
+    imageDesktop: cldImage(REAL_PHOTOS.interiorPantalla, { w: 1600 }),
+    imageMobile: cldImage(REAL_PHOTOS.interiorPantalla, { w: 640, h: 1137 }),
     imageAlt: 'Interior de La Locura Bar en Villavicencio durante la noche.',
   },
 
@@ -121,8 +122,8 @@ export const SITE_CONFIG = {
         titleLine1: 'LA REVANCHA',
         titleLine2: 'SE JUEGA AQUÍ.',
         subtitle: 'Bolirana con amigos, tiro, punto y revancha.',
-        image: '/images/v2/bolirana.webp',
-        alt: 'Mesa de bolirana de La Locura Bar.',
+        image: cldImage(REAL_PHOTOS.entradaNoche, { w: 1100, h: 825 }),
+        alt: 'Entrada de La Locura Bar de noche, con mesas y sillas en el andén.',
       },
       {
         id: 'musica',
@@ -131,8 +132,8 @@ export const SITE_CONFIG = {
         titleLine1: 'TÚ PIDES',
         titleLine2: 'LA CANCIÓN.',
         subtitle: 'El ambiente lo pones tú.',
-        image: '/images/v2/musica.webp',
-        alt: 'Zona de mesas de La Locura Bar con rocola digital y música.',
+        image: cldImage(REAL_PHOTOS.barra, { w: 800, h: 600 }),
+        alt: 'Barra de tragos de La Locura Bar iluminada con luces de colores.',
       },
       {
         id: 'pantalla',
@@ -141,8 +142,8 @@ export const SITE_CONFIG = {
         titleLine1: 'EL DEPORTE',
         titleLine2: 'SE VIVE EN GRANDE.',
         subtitle: 'Los partidos que no te puedes perder.',
-        image: '/images/v2/pantalla.webp',
-        alt: 'Pantalla de gran formato para partidos y eventos en La Locura Bar.',
+        image: cldImage(REAL_PHOTOS.pantallasSeleccion, { w: 800, h: 600 }),
+        alt: 'Clientes viendo un partido en las pantallas de La Locura Bar, decorado con los colores de la Selección.',
       },
     ] as ExperienceItem[],
   },
@@ -189,8 +190,8 @@ export const SITE_CONFIG = {
     ctaSubmit: 'Solicitar por WhatsApp',
     notice: 'La reserva queda sujeta a confirmación.',
     helperNotice: 'Te confirmaremos la disponibilidad por WhatsApp.',
-    image: '/images/v2/reservas.webp',
-    imageAlt: 'Ambiente nocturno para reservar mesa en La Locura Bar.',
+    image: cldImage(REAL_PHOTOS.posterVideo, { w: 900, h: 1200 }),
+    imageAlt: 'Clientes de La Locura Bar reunidos viendo un partido de la Selección.',
   },
 
   faq: {
@@ -262,7 +263,7 @@ export const SITE_CONFIG = {
     address: 'Cra. 30A #10B-81, barrio Embudo, Villavicencio, Meta.',
     ctaMaps: 'Cómo llegar en Google Maps',
     ctaWhatsApp: 'Consultar por WhatsApp',
-    image: '/images/v2/ubicacion.png',
+    image: cldImage(REAL_PHOTOS.fachadaDia, { w: 1000 }),
     imageAlt: 'Ubicación de La Locura Bar en el barrio Embudo, Villavicencio.',
     mapTitle: 'Mapa de ubicación de La Locura Bar en el barrio Embudo, Villavicencio.',
   },

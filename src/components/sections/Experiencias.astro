@@ -1,5 +1,10 @@
 ---
 import { SITE_CONFIG } from '../../data/siteConfig';
+import { ACTIVITIES } from '../../data/content';
+import Icon from '../ui/Icon.astro';
+
+// Iconos V2 equivalentes a los de producción
+const ACTIVITY_ICONS: Record<string, string> = { target: 'star', ball: 'tv', music: 'music', beer: 'beer', dance: 'sparkle', users: 'users' };
 
 const item1 = SITE_CONFIG.experiencias.items[0];
 const item2 = SITE_CONFIG.experiencias.items[1];
@@ -397,6 +402,26 @@ const item3 = SITE_CONFIG.experiencias.items[2];
           </>
         )}
       </div>
+    </div>
+
+    <!-- Actividades de producción (las 6) -->
+    <div class="mt-10 sm:mt-12 lg:mt-14">
+      <h3 class="font-body text-xs sm:text-sm font-bold tracking-[0.22em] text-secondary uppercase mb-4 sm:mb-5">
+        QUÉ HACER EN LA LOCURA
+      </h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" role="list">
+        {ACTIVITIES.map((act) => (
+          <li class="flex items-start gap-4 p-4 sm:p-5 rounded-xl bg-surface/70 border border-white/10">
+            <span class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/35 flex items-center justify-center text-primary shrink-0" aria-hidden="true">
+              <Icon name={ACTIVITY_ICONS[act.icon] ?? 'star'} size="md" />
+            </span>
+            <span class="min-w-0">
+              <span class="block font-display text-xl sm:text-2xl uppercase tracking-tight leading-none text-white">{act.name}</span>
+              <span class="block font-body text-sm text-white/75 mt-1.5 leading-relaxed">{act.sub}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
