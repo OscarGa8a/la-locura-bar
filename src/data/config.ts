@@ -16,7 +16,7 @@ export const config = {
 	siteUrl: rawSiteUrl.replace(/\/+$/, ""),
 	locale: "es_CO",
 	themeColor: "#0a0820",
-	defaultOgImage: "/images/og/og-default.jpg",
+	defaultOgImage: "/images/og/og-la-locura-bar.jpg",
 	defaultOgImageAlt:
 		"Imagen social de La Locura Bar, bar en Villavicencio con cerveza fría, música, baile, bolirana y fútbol",
 	seoDescription:

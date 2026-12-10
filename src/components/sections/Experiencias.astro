@@ -145,8 +145,7 @@ const item3 = SITE_CONFIG.experiencias.items[2];
                 </linearGradient>
               </defs>
               <g clip-path="url(#c1-desktop-clip)">
-                <image
-                  href={item1.image}
+                <image data-lg-href={item1.image}
                   width="737"
                   height="540"
                   preserveAspectRatio="xMidYMid slice"
@@ -251,8 +250,7 @@ const item3 = SITE_CONFIG.experiencias.items[2];
                   </linearGradient>
                 </defs>
                 <g clip-path="url(#c2-desktop-clip)">
-                  <image
-                    href={item2.image}
+                  <image data-lg-href={item2.image}
                     width="527"
                     height="260"
                     preserveAspectRatio="xMidYMid slice"
@@ -354,8 +352,7 @@ const item3 = SITE_CONFIG.experiencias.items[2];
                   </linearGradient>
                 </defs>
                 <g clip-path="url(#c3-desktop-clip)">
-                  <image
-                    href={item3.image}
+                  <image data-lg-href={item3.image}
                     width="527"
                     height="264"
                     preserveAspectRatio="xMidYMid slice"
@@ -427,3 +424,22 @@ const item3 = SITE_CONFIG.experiencias.items[2];
 </section>
 
 
+
+<script>
+  // Las imágenes SVG de las tarjetas de escritorio no admiten loading="lazy" y el navegador las descarga
+  // aunque estén ocultas. Se asigna el href solo cuando el viewport es >= lg (1024 px).
+  const lgQuery = window.matchMedia('(min-width: 1024px)');
+  const loadLgImages = () => {
+    if (!lgQuery.matches) return;
+    document.querySelectorAll<SVGImageElement>('image[data-lg-href]').forEach((img) => {
+      const src = img.getAttribute('data-lg-href');
+      if (src) {
+        img.setAttribute('href', src);
+        img.removeAttribute('data-lg-href');
+      }
+    });
+    lgQuery.removeEventListener('change', loadLgImages);
+  };
+  loadLgImages();
+  lgQuery.addEventListener('change', loadLgImages);
+</script>

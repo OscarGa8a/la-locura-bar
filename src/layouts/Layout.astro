@@ -2,8 +2,6 @@
 import SEOHead from '../components/seo/SEOHead.astro';
 import Analytics from '../components/ui/Analytics.astro';
 import { config } from '../data/config';
-import antonWoff2 from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
-import manrope400Woff2 from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -26,8 +24,8 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || config.gtmId;
     <meta name="generator" content={Astro.generator} />
 
     <!-- Critical Hero media & above-the-fold font preloads -->
-    <link rel="preload" as="font" type="font/woff2" href={antonWoff2} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={manrope400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/anton-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-400.woff2" crossorigin />
     <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="preload" as="image" imagesrcset={heroMobileSrcset} imagesizes="100vw" media="(max-width: 768px)" fetchpriority="high" />
     <link rel="preload" as="image" imagesrcset={heroDesktopSrcset} imagesizes="100vw" media="(min-width: 769px)" fetchpriority="high" />

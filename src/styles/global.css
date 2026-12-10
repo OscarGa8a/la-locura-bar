@@ -1,11 +1,15 @@
 @import "tailwindcss";
-@import "@fontsource/anton/latin-400.css";
-@import "@fontsource/manrope/latin-400.css";
-@import "@fontsource/manrope/latin-500.css";
-@import "@fontsource/manrope/latin-600.css";
-@import "@fontsource/manrope/latin-700.css";
-@import "@fontsource/manrope/latin-800.css";
-@import "@fontsource/caveat/latin-600.css";
+/* Fuentes autoalojadas (woff2, subset latino/español). El texto pinta de inmediato con una
+   fuente de respaldo de métricas ajustadas (size-adjust / ascent-override) y cambia a la real sin saltos. */
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/anton-400.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/manrope-400.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/manrope-500.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/manrope-600.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/manrope-700.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/manrope-800.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/caveat-600.woff2") format("woff2"); }
+@font-face { font-family: "Anton Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 69.4%; ascent-override: 169.6%; descent-override: 47.4%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 102.1%; ascent-override: 104.4%; descent-override: 29.4%; line-gap-override: 0%; }
 
 @theme {
   /* Core palette (V2 - Street Editorial Nocturno) */
@@ -34,8 +38,8 @@
   --color-error: #b52731;
 
   /* Typography */
-  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
-  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Anton", "Anton Fallback", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Manrope", "Manrope Fallback", system-ui, sans-serif;
   --font-accent: "Caveat", cursive;
 
   /* Motion */
