@@ -2,7 +2,6 @@
 import SEOHead from '../components/seo/SEOHead.astro';
 import Analytics from '../components/ui/Analytics.astro';
 import { config } from '../data/config';
-import { REAL_PHOTOS, cldSrcset } from '../data/media';
 import antonWoff2 from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
 import manrope400Woff2 from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
 
@@ -14,8 +13,8 @@ interface Props {
 }
 
 const { title, description, ogImage, jsonLd } = Astro.props;
-const heroMobileSrcset = cldSrcset(REAL_PHOTOS.interiorPantalla, [480, 640, 828], 1137 / 640);
-const heroDesktopSrcset = cldSrcset(REAL_PHOTOS.interiorPantalla, [960, 1280, 1600, 1920]);
+const heroMobileSrcset = '/images/real/hero-img1-m480.webp 480w, /images/real/hero-img1-m640.webp 640w, /images/real/hero-img1-m750.webp 750w';
+const heroDesktopSrcset = '/images/real/hero-img1-960.webp 960w, /images/real/hero-img1-1280.webp 1280w, /images/real/hero-img1-1920.webp 1920w';
 const gtmId = import.meta.env.PUBLIC_GTM_ID || config.gtmId;
 ---
 

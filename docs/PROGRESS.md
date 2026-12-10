@@ -11,6 +11,7 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 4. `fix(reservas)…` — mensaje de WhatsApp igual a producción, 1 a 10 personas (+ «10+»), horas 6 PM a 12 AM, pantalla de éxito «¡Listo!» con «Hacer otra reserva».
 5. `perf: borrar PNG/WebP sin uso…` — build de 29 MB a 4,9 MB.
 6. `fix(a11y)…` — aria-label del enlace de ayuda de la FAQ coherente con el texto visible; este PROGRESS.md.
+7. `perf(hero)…` — la foto real del hero (img1) se sirve desde el propio dominio en WebP (480–1920 px) para bajar el LCP móvil.
 
 ## Pendiente
 - OK de Oscar para llevar develop a main (no hecho: requiere aprobación explícita).
@@ -22,6 +23,8 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - Precios: agua $3.000 y Gatorade $5.000 se quedan (confirmado por Oscar).
 - Se conservan favicon.svg (1,5 MB), og-default.jpg y logo-transparent.png porque están igual en producción.
 - Mensaje de reserva idéntico al de producción (incluye «1 personas» cuando es 1, como producción).
+
+- Hero: copia local en WebP de img1_wfnleb (misma foto real de Cloudinary) porque desde Cloudinary el LCP móvil quedaba en 3,7–4,3 s; el resto de fotos y el video siguen saliendo de Cloudinary.
 
 ## Dudas para Oscar
 - No hay foto real de la mesa de bolirana: la tarjeta «La revancha se juega aquí» usa la foto de la entrada de noche (img2). ¿Hay foto real de la bolirana?

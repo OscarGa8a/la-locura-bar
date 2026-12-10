@@ -2,11 +2,9 @@
 import { SITE_CONFIG } from '../../data/siteConfig';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import { REAL_PHOTOS, cldImage, cldSrcset } from '../../data/media';
-
-const heroId = REAL_PHOTOS.interiorPantalla;
-const heroMobileSrcset = cldSrcset(heroId, [480, 640, 828], 1137 / 640);
-const heroDesktopSrcset = cldSrcset(heroId, [960, 1280, 1600, 1920]);
+// Foto real img1_wfnleb (Cloudinary dca8ngh11) servida desde el propio dominio para un LCP rápido.
+const heroMobileSrcset = '/images/real/hero-img1-m480.webp 480w, /images/real/hero-img1-m640.webp 640w, /images/real/hero-img1-m750.webp 750w';
+const heroDesktopSrcset = '/images/real/hero-img1-960.webp 960w, /images/real/hero-img1-1280.webp 1280w, /images/real/hero-img1-1920.webp 1920w';
 ---
 
 <section
@@ -16,16 +14,16 @@ const heroDesktopSrcset = cldSrcset(heroId, [960, 1280, 1600, 1920]);
 >
   <!-- Background Image: Rich photographic warmth matching mockups -->
   <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-    <!-- Foto real del bar (Cloudinary, la misma que usa producción en la galería) -->
+    <!-- Foto real del bar: img1 de la galería de producción (copia local para LCP) -->
     <picture>
       <source media="(max-width: 768px)" srcset={heroMobileSrcset} sizes="100vw" width="640" height="1137" />
       <img
-        src={cldImage(heroId, { w: 1280 })}
+        src="/images/real/hero-img1-1280.webp"
         srcset={heroDesktopSrcset}
         sizes="100vw"
         alt="Interior de La Locura Bar en Villavicencio con clientes viendo un partido en la pantalla gigante."
-        width="1600"
-        height="1200"
+        width="1920"
+        height="1440"
         class="w-full h-full object-cover object-center"
         fetchpriority="high"
         loading="eager"
