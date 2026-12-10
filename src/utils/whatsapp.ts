@@ -44,15 +44,16 @@ export interface ReserveData {
   time: string;
 }
 
-// Mismo mensaje que producción (Reserve.astro de main).
+// Mismo mensaje que producción, con «persona» en singular cuando es 1.
+// `people` llega como en el selector: «1 persona», «2 personas», … «10+ personas».
 export function buildWhatsAppReserveUrl(data: ReserveData): string {
-  const message = `¡Hola! Quisiera confirmar mi reserva para ${data.people} personas el ${data.date} a las ${data.time}. Mi nombre es ${data.name.trim()}.`;
+  const people = typeof data.people === 'number' ? pluralPeople(data.people) : data.people;
+  const message = `¡Hola! Quisiera confirmar mi reserva para ${people} el ${data.date} a las ${data.time}. Mi nombre es ${data.name.trim()}.`;
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 }
 
-/** «4 personas» → «4»; «10+ personas» → «10+» (producción envía solo el número). */
-export function peopleCount(label: string): string {
-  return label.replace(/\s*personas?$/i, '').trim();
+export function pluralPeople(n: number): string {
+  return `${n} ${n === 1 ? 'persona' : 'personas'}`;
 }
 
 export function buildWhatsAppGeneralUrl(customMessage?: string): string {

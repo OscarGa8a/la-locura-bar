@@ -28,6 +28,7 @@ export interface Menu {
   beersPersonal: MenuItem[];
   beersShare: MenuItem[];
   liquors: MenuItem[];
+  otherDrinks: MenuItem[];
 }
 
 export type MenuTab = keyof Menu;
@@ -236,6 +237,20 @@ export const MENU: Menu = {
       desc: "Incluye botella de agua y limón · fuerte, directo y con carácter",
       price: 45000,
       image: "antioqueño-media_yiptro",
+    },
+  ],
+  otherDrinks: [
+    {
+      name: "Botella de agua",
+      desc: "Botella fría de agua con o sin gas",
+      price: 3000,
+      image: "",
+    },
+    {
+      name: "Gatorade",
+      desc: "Bebida isotónica hidratante varios sabores",
+      price: 5000,
+      image: "",
     },
   ],
 };

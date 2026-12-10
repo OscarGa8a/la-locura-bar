@@ -138,6 +138,22 @@ const menuSchema = {
         },
       })),
     },
+    {
+      '@type': 'MenuSection',
+      name: 'Otras bebidas',
+      description: 'Agua y bebida hidratante sin alcohol',
+      hasMenuItem: MENU.otherDrinks.map((item) => ({
+        '@type': 'MenuItem',
+        name: item.name,
+        description: item.desc,
+        offers: {
+          '@type': 'Offer',
+          price: item.price,
+          priceCurrency: 'COP',
+          availability: 'https://schema.org/InStock',
+        },
+      })),
+    },
   ],
 };
 

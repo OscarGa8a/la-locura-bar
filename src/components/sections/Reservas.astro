@@ -370,6 +370,16 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
 
                   <!-- Day Grid rendered dynamically -->
                   <div id="res-cal-grid" class="grid grid-cols-7 gap-0.5"></div>
+
+                  <!-- Aviso: los lunes el bar está cerrado -->
+                  <p
+                    id="res-cal-note"
+                    class="mt-2.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] sm:text-xs font-body text-white/80 leading-snug"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    Los lunes estamos cerrados: esos días no se pueden reservar.
+                  </p>
                 </div>
 
                 <span id="res-date-error" class="error-msg hidden text-xs text-[#FF8A94] font-body mt-1.5" role="alert">
@@ -501,7 +511,7 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
 </style>
 
 <script>
-  import { buildWhatsAppReserveUrl, peopleCount, WHATSAPP_PHONE } from '../../utils/whatsapp';
+  import { buildWhatsAppReserveUrl, WHATSAPP_PHONE } from '../../utils/whatsapp';
 
   const form = document.getElementById('reserve-form') as HTMLFormElement | null;
   const nameInput = document.getElementById('res-name') as HTMLInputElement | null;
@@ -519,6 +529,12 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
   const calNextBtn = document.getElementById('res-cal-next') as HTMLButtonElement | null;
   const calMonthLabel = document.getElementById('res-cal-month-label');
   const calGrid = document.getElementById('res-cal-grid');
+  const calNote = document.getElementById('res-cal-note');
+  const CLOSED_NOTE = 'Los lunes estamos cerrados: esos días no se pueden reservar.';
+  const isMonday = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).getDay() === 1;
+  };
 
   const timeInput = document.getElementById('res-time') as HTMLInputElement | null;
   const timeTrigger = document.getElementById('res-time-trigger') as HTMLButtonElement | null;
@@ -626,6 +642,9 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
     if (!val) return setFieldError(dateTrigger, 'res-date-error', 'Selecciona una fecha.');
     if (val < getTodayBogota()) {
       return setFieldError(dateTrigger, 'res-date-error', 'Elige una fecha de hoy en adelante.');
+    }
+    if (isMonday(val)) {
+      return setFieldError(dateTrigger, 'res-date-error', 'Los lunes estamos cerrados. Elige otro día.');
     }
     return setFieldError(dateTrigger, 'res-date-error', null);
   }
@@ -741,19 +760,23 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
       const isPast = iso < todayLive;
       const isToday = iso === todayLive;
       const isSelected = iso === selected;
+      const isClosed = isMonday(iso);
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.date = iso;
       btn.textContent = String(day);
       btn.disabled = isPast;
-      btn.setAttribute('aria-label', formatDisplayDate(iso));
+      if (isClosed && !isPast) btn.setAttribute('aria-disabled', 'true');
+      btn.setAttribute('aria-label', isClosed ? `${formatDisplayDate(iso)}, cerrado` : formatDisplayDate(iso));
       if (isSelected) btn.setAttribute('aria-pressed', 'true');
 
       let cls =
         'w-full h-7 sm:h-8 rounded-lg font-body text-xs flex items-center justify-center transition-colors ';
       if (isPast) {
         cls += 'text-white/25 cursor-not-allowed';
+      } else if (isClosed) {
+        cls += 'text-white/35 line-through decoration-primary/80 cursor-not-allowed bg-white/[0.03]';
       } else if (isSelected) {
         cls += 'bg-secondary text-dark font-bold cursor-pointer';
       } else if (isToday) {
@@ -765,6 +788,17 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
 
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (isClosed) {
+          if (calNote) {
+            calNote.textContent = `El ${formatDisplayDate(iso)} es lunes y estamos cerrados. Elige otro día.`;
+            calNote.classList.add('border-primary/60', 'text-white');
+          }
+          return;
+        }
+        if (calNote) {
+          calNote.textContent = CLOSED_NOTE;
+          calNote.classList.remove('border-primary/60', 'text-white');
+        }
         if (dateInput && dateDisplay) {
           dateInput.value = iso;
           dateDisplay.textContent = formatDisplayDate(iso);
@@ -885,7 +919,7 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
 
     const url = buildWhatsAppReserveUrl({
       name: nameInput?.value.trim() || '',
-      people: peopleCount(peopleInput?.value || ''),
+      people: peopleInput?.value || '',
       date: dateInput?.value || '',
       time: timeInput?.value || '',
     });
@@ -905,8 +939,8 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
       const name = nameInput?.value.trim() || '';
       successText.replaceChildren(
         'Tu reserva para ',
-        strong(peopleCount(peopleInput?.value || '')),
-        ' personas el ',
+        strong(peopleInput?.value || '—'),
+        ' el ',
         strong(dateInput?.value || '—'),
         ' a las ',
         strong(timeInput?.value || '—'),

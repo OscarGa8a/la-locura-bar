@@ -97,7 +97,7 @@ const categories = SITE_CONFIG.carta.categories;
 
     <!-- Category Tabs (Button primitive + Icon primitive, accessible ARIA tablist) -->
     <div
-      class="flex overflow-x-auto pb-2 scrollbar-none gap-2.5 sm:gap-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 mb-8 sm:mb-10"
+      class="grid grid-cols-2 lg:flex lg:flex-wrap gap-2.5 sm:gap-3.5 mb-8 sm:mb-10"
       role="tablist"
       aria-label="Categorías de bebidas"
     >
@@ -114,7 +114,7 @@ const categories = SITE_CONFIG.carta.categories;
             aria-selected={isActive ? 'true' : 'false'}
             aria-controls={`tab-panel-${cat.id}`}
             tabindex={isActive ? 0 : -1}
-            class="px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-base md:text-lg gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 min-h-[44px]"
+            class="px-2.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-base md:text-lg gap-1.5 sm:gap-2.5 min-h-[44px] min-w-0 lg:whitespace-nowrap lg:shrink-0 text-center leading-tight"
           >
             <Icon
               name={cat.icon || 'beer'}
