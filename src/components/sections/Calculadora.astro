@@ -3,6 +3,7 @@ import { SITE_CONFIG, MENU_PRODUCTS } from '../../data/siteConfig';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import { formatCOP, WHATSAPP_PHONE } from '../../utils/whatsapp';
+import { REAL_PHOTOS, cldImage } from '../../data/media';
 
 const categories = SITE_CONFIG.carta.categories;
 ---
@@ -12,8 +13,21 @@ const categories = SITE_CONFIG.carta.categories;
   class="relative bg-[#0D0B0C] text-white py-16 sm:py-20 lg:py-28 px-4 sm:px-6 lg:px-12 border-b border-white/10 overflow-hidden select-none"
   aria-label="Calculadora de cuenta"
 >
-  <!-- Background Ambient Glow & Bar Table Gradients -->
-  <div class="absolute inset-0 bg-radial from-white/[0.03] via-transparent to-transparent pointer-events-none" />
+  <!-- Foto de fondo real del bar (Cloudinary), oscurecida para mantener el contraste -->
+  <div class="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true">
+    <img
+      src={cldImage(REAL_PHOTOS.pantallasSeleccion, { w: 1600 })}
+      srcset={`${cldImage(REAL_PHOTOS.pantallasSeleccion, { w: 800 })} 800w, ${cldImage(REAL_PHOTOS.pantallasSeleccion, { w: 1600 })} 1600w`}
+      sizes="100vw"
+      alt=""
+      width="1600"
+      height="1200"
+      class="w-full h-full object-cover object-center opacity-30"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0D0B0C]/85 via-[#0D0B0C]/70 to-[#0D0B0C]/95"></div>
+  </div>
   <div class="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
 
   <!-- Top-Right Graffiti Stamp "LA NOCHE ES DEL BARRIO" with Crown -->
@@ -30,34 +44,6 @@ const categories = SITE_CONFIG.carta.categories;
     />
   </div>
 
-  <!-- Left Side Ambient Metal Cup with Graffiti -->
-  <div class="hidden xl:block absolute left-0 top-1/2 -translate-y-1/2 z-0 pointer-events-none select-none opacity-30">
-    <img
-      src="/images/v2/calc_left_cup.webp"
-      alt=""
-      width="100"
-      height="450"
-      class="w-20 lg:w-28 h-auto object-contain"
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-
-  <!-- Right Side Ambient Bottle with Water Droplets -->
-  <div class="hidden xl:block absolute -right-2 top-1/3 z-0 pointer-events-none select-none opacity-35">
-    <img
-      src="/images/v2/calc_aguila_ambient.webp"
-      alt=""
-      width="286"
-      height="1024"
-      class="w-40 lg:w-48 h-auto object-contain"
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-
   <div class="max-w-7xl mx-auto relative z-10">
     <!-- Section Header -->
     <div class="max-w-2xl mb-8 sm:mb-10 lg:mb-12">
@@ -67,7 +53,7 @@ const categories = SITE_CONFIG.carta.categories;
       </span>
 
       <!-- Headline with Pink Brush Underline -->
-      <h2 class="font-display tracking-tight leading-[0.88] uppercase select-none text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] text-white">
+      <h2 class="font-display tracking-tight leading-[0.88] uppercase select-none text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] text-white pb-3 sm:pb-5">
         ¿CUÁNTO SALE{' '}
         <span class="text-primary inline-block relative whitespace-nowrap">
           EL PARCHE?
@@ -76,7 +62,7 @@ const categories = SITE_CONFIG.carta.categories;
             alt=""
             width="480"
             height="53"
-            class="absolute -bottom-1 sm:-bottom-2 left-0 w-full h-auto object-contain pointer-events-none select-none"
+            class="absolute top-full mt-0.5 sm:mt-1 left-0 w-full h-auto object-contain pointer-events-none select-none"
             aria-hidden="true"
             loading="lazy"
             decoding="async"
@@ -96,7 +82,7 @@ const categories = SITE_CONFIG.carta.categories;
       <div class="lg:col-span-7">
         <!-- Category Filter Cards (Pills with Icon + Title + Subtitle) -->
         <div
-          class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-6"
+          class="grid grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-3 mb-6"
           role="tablist"
           aria-label="Filtrar por categoría"
         >
@@ -120,10 +106,10 @@ const categories = SITE_CONFIG.carta.categories;
                   />
                 </div>
                 <div class="min-w-0">
-                  <span class="block font-display text-xs sm:text-sm uppercase tracking-wider leading-tight truncate">
+                  <span class="block font-display text-xs sm:text-sm uppercase tracking-wider leading-tight text-balance">
                     {cat.label}
                   </span>
-                  <span class="block font-body text-[10px] sm:text-[11px] truncate transition-colors text-white/60 group-hover:text-white/85 group-aria-selected:text-dark/80 group-aria-selected:font-medium">
+                  <span class="block font-body text-[10px] sm:text-[11px] leading-snug transition-colors text-white/60 group-hover:text-white/85 group-aria-selected:text-dark/80 group-aria-selected:font-medium">
                     {cat.sublabel}
                   </span>
                 </div>
