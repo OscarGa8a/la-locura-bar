@@ -23,7 +23,8 @@ const {
   jsonLd,
 } = Astro.props;
 
-const fullTitle = `${title} | ${config.siteName}`;
+// Evita repetir la marca cuando el título ya la incluye (title duplicado).
+const fullTitle = title.includes(config.siteName) ? title : `${title} | ${config.siteName}`;
 const siteUrl = config.siteUrl;
 
 const toAbsoluteUrl = (value?: string) => {
@@ -40,9 +41,9 @@ const absoluteOgImage = toAbsoluteUrl(ogImage);
 const absoluteLogo = toAbsoluteUrl('/images/logo.png');
 const sitemapUrl = siteUrl ? new URL('/sitemap-index.xml', siteUrl).href : undefined;
 const homeUrl = siteUrl ? new URL('/', siteUrl).href : undefined;
-const menuUrl = siteUrl ? new URL('/#menu', siteUrl).href : undefined;
-const reserveUrl = siteUrl ? new URL('/#reserve', siteUrl).href : undefined;
-const locationUrl = siteUrl ? new URL('/#location', siteUrl).href : undefined;
+const menuUrl = siteUrl ? new URL('/#carta', siteUrl).href : undefined;
+const reserveUrl = siteUrl ? new URL('/#reservas', siteUrl).href : undefined;
+const locationUrl = siteUrl ? new URL('/#ubicacion', siteUrl).href : undefined;
 const llmsUrl = siteUrl ? new URL('/llms.txt', siteUrl).href : undefined;
 const businessId = siteUrl ? `${siteUrl}/#business` : undefined;
 const organizationId = siteUrl ? `${siteUrl}/#organization` : undefined;
@@ -154,7 +155,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 2,
       name: 'Bares en Villavicencio',
-      item: locationUrl || 'https://lalocurabar.com.co/#location',
+      item: locationUrl || 'https://lalocurabar.com.co/#ubicacion',
     },
     {
       '@type': 'ListItem',
@@ -177,6 +178,7 @@ const localBusinessSchema = {
   ...(absoluteLogo ? { logo: absoluteLogo } : {}),
   ...(organizationId ? { parentOrganization: { '@id': organizationId } } : {}),
   telephone: config.whatsappNumber,
+  priceRange: config.priceRange,
   currenciesAccepted: config.currenciesAccepted,
   acceptsReservations: true,
   publicAccess: true,
@@ -225,6 +227,8 @@ const localBusinessSchema = {
     latitude: config.location.lat,
     longitude: config.location.lng,
   },
+  openingHours: config.openingHours,
+  openingHoursSpecification: config.openingHoursSpecification,
   sameAs,
   potentialAction: [
     {

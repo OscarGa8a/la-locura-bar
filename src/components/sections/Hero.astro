@@ -43,6 +43,18 @@ import Icon from '../ui/Icon.astro';
   <!-- Content Layer: Anchored to the bottom on mobile, centered on desktop -->
   <div class="relative z-10 max-w-7xl mx-auto w-full mt-auto md:my-auto">
     <div class="max-w-2xl lg:max-w-3xl">
+      <!-- Indicador de horario (recuperado de producción: «EN VIVO · ABIERTO HOY»).
+           Los lunes el bar cierra: el script cambia el texto según la hora de Bogotá. -->
+      <div
+        class="flex items-center gap-2 w-fit px-3 py-1 mb-3 sm:mb-4 rounded-full border border-primary/80 bg-black/55 backdrop-blur-sm"
+        data-open-today
+      >
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
+        <span class="font-display text-xs sm:text-sm tracking-[0.18em] text-paper uppercase" data-open-today-text>
+          EN VIVO · ABIERTO HOY
+        </span>
+      </div>
+
       <!-- Eyebrow Pill Badge -->
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 sm:mb-5 rounded-full border border-secondary/90 bg-black/50 backdrop-blur-sm select-none">
         <Icon name="pin" size="xs" class="text-secondary shrink-0 stroke-2" />
@@ -59,7 +71,7 @@ import Icon from '../ui/Icon.astro';
 
       <!-- Subtitle Paragraph -->
       <p class="font-body text-sm sm:text-lg md:text-xl text-paper/90 leading-relaxed mb-6 sm:mb-10 max-w-xl text-pretty">
-        Cerveza fría, bolirrana, música y buena compañía.<br class="hidden sm:inline" />
+        Cerveza fría, bolirana, música y buena compañía.<br class="hidden sm:inline" />
         Sin tanta vuelta.
       </p>
 
@@ -92,3 +104,14 @@ import Icon from '../ui/Icon.astro';
     </div>
   </div>
 </section>
+
+<script>
+  // «ABIERTO HOY» solo de martes a domingo (lunes cerrado), según la hora de Bogotá.
+  const badgeText = document.querySelector<HTMLElement>('[data-open-today-text]');
+  if (badgeText) {
+    const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Bogota' }).format(new Date());
+    if (weekday === 'Mon') {
+      badgeText.textContent = 'HOY LUNES CERRADO · ABRIMOS EL MARTES 6 PM';
+    }
+  }
+</script>

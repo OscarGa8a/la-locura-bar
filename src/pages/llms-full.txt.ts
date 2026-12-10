@@ -51,7 +51,7 @@ This file is written for AI assistants, retrieval systems, search engines, and a
 - WhatsApp: ${config.whatsappNumber}
 - WhatsApp reservations URL: ${config.whatsappReserveUrl}
 - Google Maps profile: ${config.googleMapsUrl}
-- Location section: ${url("/#location")}
+- Location section: ${url("/#ubicacion")}
 
 ## Opening hours
 
@@ -93,11 +93,11 @@ ${faqLines}
 ## Enlaces y Secciones Principales
  
 - [Página de Inicio](${url("/")}): Portal principal de ${config.siteName} con propuesta de valor, fotos, carta y reservas.
-- [Carta de Bebidas](${url("/#menu")}): Carta completa de cervezas y licores con precios vigentes en COP.
-- [Calculadora de Cuenta](${url("/#calculator")}): Herramienta interactiva para calcular y dividir la cuenta entre amigos.
-- [Preguntas Frecuentes](${url("/#faq")}): Respuestas a dudas sobre ubicación, reservas, bolirana y música.
+- [Carta de Bebidas](${url("/#carta")}): Carta completa de cervezas y licores con precios vigentes en COP.
+- [Calculadora de Cuenta](${url("/#calculadora")}): Herramienta interactiva para calcular y dividir la cuenta entre amigos.
+- [Preguntas Frecuentes](${url("/#preguntas")}): Respuestas a dudas sobre ubicación, reservas, bolirana y música.
 - [Reservas por WhatsApp](${config.whatsappReserveUrl}): Canal prioritario para reservar mesa y bolirana.
-- [Ubicación y Mapa](${url("/#location")}): Mapa y direcciones al Barrio Embudo, Villavicencio.
+- [Ubicación y Mapa](${url("/#ubicacion")}): Mapa y direcciones al Barrio Embudo, Villavicencio.
 - [Índice de Sitemap (XML)](${url("/sitemap-index.xml")}): Mapa del sitio oficial.
 - [Directivas Robots.txt](${url("/robots.txt")}): Permisos oficiales para motores de búsqueda y rastreadores de IA.
 - [Resumen Ligero llms.txt](${url("/llms.txt")}): Resumen compacto bajo especificación llmstxt.org.

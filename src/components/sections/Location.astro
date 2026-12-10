@@ -2,6 +2,9 @@
 import { SITE_CONFIG } from '../../data/siteConfig';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import { config } from '../../data/config';
+
+const mapEmbedUrl = `https://www.google.com/maps?q=${config.location.lat},${config.location.lng}&z=17&hl=es&output=embed`;
 ---
 
 <section
@@ -76,6 +79,21 @@ import Icon from '../ui/Icon.astro';
           </div>
         </div>
 
+        <!-- Horario (restaurado de producción) -->
+        <div class="flex items-start gap-4 bg-[#171315]/90 border border-white/15 rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/35 flex items-center justify-center text-primary shrink-0">
+            <Icon name="clock" size="md" />
+          </div>
+          <div class="min-w-0 border-l border-white/10 pl-4">
+            <span class="block font-body text-[11px] font-bold tracking-[0.2em] text-white/60 uppercase mb-1">
+              HORARIO
+            </span>
+            <p class="font-body text-sm sm:text-base font-semibold text-white select-text">{config.horario1Text}</p>
+            <p class="font-body text-sm sm:text-base font-semibold text-white select-text">{config.horario2Text}</p>
+            <p class="font-body text-xs sm:text-sm text-white/75 mt-1 select-text">{config.horario3Text}</p>
+          </div>
+        </div>
+
         <!-- Primary CTA: Google Maps -->
         <div>
           <Button
@@ -97,33 +115,25 @@ import Icon from '../ui/Icon.astro';
         </div>
       </div>
 
-      <!-- 2. Clickable Static Map Card (Zero third-party JS/iframe overhead for max Core Web Vitals) -->
+      <!-- 2. Mapa real de Google Maps (embed sin API key) con el pin real autorizado por Oscar -->
       <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
-        <a
-          id="ubicacion-map-link"
-          href={SITE_CONFIG.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Abrir mapa interactivo de La Locura Bar en Google Maps"
-          class="group relative block rounded-2xl overflow-hidden border border-white/15 hover:border-secondary/60 bg-[#191516] shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-        >
-          <img
-            src="/images/v2/mapa-ubicacion.webp"
-            alt={SITE_CONFIG.ubicacion.mapTitle}
-            width="1000"
-            height="767"
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#191516] shadow-[0_24px_60px_rgba(0,0,0,0.45)] aspect-[4/3] lg:aspect-[1000/767]">
+          <iframe
+            title={SITE_CONFIG.ubicacion.mapTitle}
+            src={mapEmbedUrl}
+            width="100%"
+            height="100%"
+            class="absolute inset-0 w-full h-full"
+            style="border:0;"
+            allowfullscreen
             loading="lazy"
-            decoding="async"
-            class="w-full h-auto block object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
-          />
-
-          <!-- Floating Action Pill prompting click to interactive Google Maps -->
-          <span class="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-[#141112]/90 border border-secondary/70 text-white font-display text-xs sm:text-sm tracking-wider uppercase shadow-xl backdrop-blur-xs transition-colors group-hover:bg-secondary group-hover:text-dark">
-            <Icon name="pin" size="xs" class="text-secondary group-hover:text-dark shrink-0 transition-colors" />
-            <span>Ver mapa en Google Maps</span>
-            <Icon name="external-link" size="xs" class="shrink-0" />
-          </span>
-        </a>
+            referrerpolicy="no-referrer-when-downgrade"
+            aria-describedby="ubicacion-map-help"
+          ></iframe>
+          <p id="ubicacion-map-help" class="sr-only">
+            Mapa embebido con la ubicación de La Locura Bar. También puedes usar el botón «Cómo llegar en Google Maps» para abrir la ficha oficial.
+          </p>
+        </div>
       </div>
 
       <!-- 3. Secondary CTA: Consultar por WhatsApp -->

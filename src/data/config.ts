@@ -61,8 +61,8 @@ export const config = {
 	addressCountryName: "Colombia",
 	addressCountryCode: "CO",
 	location: {
-		lat: 4.1422,
-		lng: -73.6268,
+		lat: 4.1264921,
+		lng: -73.628148,
 	},
 	geoRegion: "CO-MET",
 	geoPlacename: "Villavicencio",

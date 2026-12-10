@@ -183,7 +183,7 @@ export const MENU: Menu = {
       image: "costeña-330_n6lwx4",
     },
     {
-      name: "Cerveza Reeds 330ml",
+      name: "Cerveza Redd's 330ml",
       desc: "Cuerpo y carácter · para quien busca sabor con presencia",
       price: 4000,
       image: "redds-330_h5onl7",

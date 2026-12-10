@@ -32,8 +32,8 @@ ${config.siteName} is a bar in ${config.addressLocality}, ${config.addressRegion
 ## Páginas y Secciones Principales
 
 - [Página de Inicio](${url("/")}): Portal oficial de ${config.siteName} con propuesta de valor, actividades, carta y reservas.
-- [Carta y Precios](${url("/#menu")}): Menú interactivo de cervezas personales, para compartir y licores tradicionales.
-- [Calculadora de Cuenta](${url("/#calculator")}): Simulador interactivo para calcular y dividir el consumo de mesa entre amigos.
+- [Carta y Precios](${url("/#carta")}): Menú interactivo de cervezas personales, para compartir y licores tradicionales.
+- [Calculadora de Cuenta](${url("/#calculadora")}): Simulador interactivo para calcular y dividir el consumo de mesa entre amigos.
 - [Reservas por WhatsApp](${config.whatsappReserveUrl}): Enlace directo para reservar mesa o zona de bolirana.
 - [Ubicación en Google Maps](${config.googleMapsUrl}): Coordenadas e indicaciones para llegar a ${config.address}, ${config.addressLocality}.
 - [Mapa del Sitio (XML)](${url("/sitemap-index.xml")}): Índice completo de URLs indexables para motores de búsqueda.

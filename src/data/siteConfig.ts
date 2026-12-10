@@ -53,12 +53,12 @@ export const SITE_CONFIG = {
   seo: {
     htmlLang: 'es-CO',
     locale: 'es_CO',
-    title: 'La Locura Bar en Villavicencio | Bolirrana y música',
+    title: 'La Locura Bar en Villavicencio | Bolirana y música',
     description:
-      'Ven a La Locura Bar, en el barrio Embudo de Villavicencio. Bolirrana, cerveza fría, música y eventos deportivos anunciados. Mira la carta y cómo llegar.',
+      'Ven a La Locura Bar, en el barrio Embudo de Villavicencio. Bolirana, cerveza fría, música y eventos deportivos anunciados. Mira la carta y cómo llegar.',
     ogTitle: 'La Locura Bar · El parche empieza aquí',
     ogDescription:
-      'Bolirrana, música, cerveza fría y parche en el barrio Embudo, Villavicencio. Descubre la carta, calcula tu cuenta y conoce cómo llegar.',
+      'Bolirana, música, cerveza fría y parche en el barrio Embudo, Villavicencio. Descubre la carta, calcula tu cuenta y conoce cómo llegar.',
     ogImage: '/images/v2/hero-desktop.png',
     siteUrl: 'https://lalocurabar.com.co',
   },
@@ -88,7 +88,7 @@ export const SITE_CONFIG = {
   hero: {
     eyebrow: 'BARRIO EMBUDO · VILLAVICENCIO',
     title: 'EL PARCHE EMPIEZA AQUÍ.',
-    description: 'Cerveza fría, bolirrana, música y buena compañía. Sin tanta vuelta.',
+    description: 'Cerveza fría, bolirana, música y buena compañía. Sin tanta vuelta.',
     ctaPrimary: {
       label: 'Cómo llegar',
       href: '#ubicacion',
@@ -115,14 +115,14 @@ export const SITE_CONFIG = {
     description: 'Un lugar para jugar, escuchar tu música y compartir el parche.',
     items: [
       {
-        id: 'bolirrana',
+        id: 'bolirana',
         category: '01 / EL JUEGO',
         title: 'LA REVANCHA SE JUEGA AQUÍ.',
         titleLine1: 'LA REVANCHA',
         titleLine2: 'SE JUEGA AQUÍ.',
-        subtitle: 'Bolirrana con amigos, tiro, punto y revancha.',
-        image: '/images/v2/bolirrana.webp',
-        alt: 'Mesa de bolirrana de La Locura Bar.',
+        subtitle: 'Bolirana con amigos, tiro, punto y revancha.',
+        image: '/images/v2/bolirana.webp',
+        alt: 'Mesa de bolirana de La Locura Bar.',
       },
       {
         id: 'musica',
@@ -200,34 +200,50 @@ export const SITE_CONFIG = {
     items: [
       {
         id: 'faq-1',
-        question: '¿Cuál es el horario de La Locura Bar?',
-        answer: 'Escríbenos por WhatsApp antes de venir y te confirmamos nuestro horario de atención.',
+        question: '¿Dónde queda La Locura Bar?',
+        answer: 'La Locura Bar queda en CRA 30A # 10B 81, Barrio Embudo, en Villavicencio, Meta, Colombia.',
       },
       {
         id: 'faq-2',
-        question: '¿Cómo puedo reservar una mesa?',
-        answer: 'Puedes solicitar tu mesa desde la página o por WhatsApp. Nuestro equipo te confirmará la disponibilidad.',
+        question: '¿Cuál es el horario de La Locura Bar?',
+        answer:
+          'La Locura Bar abre de martes a miércoles de 6:00 PM a 2:00 AM, de jueves a sábado de 6:00 PM a 4:00 AM y los domingos de 6:00 PM a 10:00 PM. Los lunes está cerrado.',
       },
       {
         id: 'faq-3',
-        question: '¿Se puede jugar bolirrana?',
-        answer: '¡Claro! Puedes jugar bolirrana con tus amigos mientras disfrutas de la música y el ambiente del bar.',
+        question: '¿Se puede reservar mesa en La Locura Bar?',
+        answer:
+          'Sí. Puedes reservar mesa por WhatsApp escribiendo a La Locura Bar. La reserva queda en cola y el equipo confirma por WhatsApp.',
       },
       {
         id: 'faq-4',
-        question: '¿Transmiten partidos y otros eventos deportivos?',
+        question: '¿La Locura Bar tiene fútbol en pantalla gigante?',
         answer:
-          'Sí, contamos con pantalla gigante para transmisiones deportivas anunciadas. Consulta nuestras redes para conocer los próximos eventos.',
+          'Sí. La Locura Bar transmite fútbol en pantalla gigante, con cerveza fría y ambiente para ver partidos con amigos.',
       },
       {
         id: 'faq-5',
-        question: '¿Puedo pedir música y bailar?',
-        answer: 'Sí. Tenemos música variada, puedes pedir canciones y disfrutar del ambiente a tu ritmo.',
+        question: '¿Se puede jugar bolirana en La Locura Bar?',
+        answer:
+          'Sí. En La Locura Bar puedes parchar con amigos jugando bolirana mientras disfrutas cerveza fría, música y ambiente de bar.',
       },
       {
         id: 'faq-6',
-        question: '¿Qué bebidas tienen disponibles?',
-        answer: 'Tenemos cervezas personales, presentaciones para compartir y aguardiente. Consulta las opciones y precios en nuestra carta.',
+        question: '¿Se puede bailar en La Locura Bar?',
+        answer:
+          'Sí. La Locura Bar tiene música y ambiente para bailar con amigos, parchar y disfrutar la noche sin complicarse.',
+      },
+      {
+        id: 'faq-7',
+        question: '¿Qué se puede tomar en La Locura Bar?',
+        answer:
+          'La carta destacada incluye cervezas personales, cervezas para compartir, aguardientes y licores. La carta completa está disponible en el bar.',
+      },
+      {
+        id: 'faq-8',
+        question: '¿Qué tipo de ambiente tiene La Locura Bar?',
+        answer:
+          'La Locura Bar tiene un ambiente de bar de barrio en Villavicencio: relajado, con música, baile, fútbol, bolirana, cerveza fría, tragos y parche con amigos.',
       },
     ] as FaqItemV2[],
     extraHelp: {
