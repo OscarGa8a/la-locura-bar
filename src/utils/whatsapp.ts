@@ -44,19 +44,15 @@ export interface ReserveData {
   time: string;
 }
 
+// Mismo mensaje que producción (Reserve.astro de main).
 export function buildWhatsAppReserveUrl(data: ReserveData): string {
-  const message = [
-    'Hola, quiero consultar disponibilidad para una mesa en La Locura Bar.',
-    '',
-    `Nombre: ${data.name.trim()}`,
-    `Personas: ${data.people}`,
-    `Fecha: ${data.date}`,
-    `Hora: ${data.time}`,
-    '',
-    'Quedo atento a la confirmación. ¡Gracias!',
-  ].join('\n');
-
+  const message = `¡Hola! Quisiera confirmar mi reserva para ${data.people} personas el ${data.date} a las ${data.time}. Mi nombre es ${data.name.trim()}.`;
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+}
+
+/** «4 personas» → «4»; «10+ personas» → «10+» (producción envía solo el número). */
+export function peopleCount(label: string): string {
+  return label.replace(/\s*personas?$/i, '').trim();
 }
 
 export function buildWhatsAppGeneralUrl(customMessage?: string): string {

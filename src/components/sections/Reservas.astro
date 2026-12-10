@@ -9,22 +9,13 @@ const highlights = [
   { icon: 'calendar', line1: 'Sin vueltas', line2: 'ni complicaciones' },
 ] as const;
 
+// Igual que producción: grupos de 1 a 10 personas (+ «10+») y horario de 6 PM a 12 AM.
 const peopleOptions = [
-  '2 personas',
-  '4 personas',
-  '6 personas',
-  '8 personas',
-  '10 o más personas',
-] as const;
+  ...Array.from({ length: 10 }, (_, i) => `${i + 1} ${i === 0 ? 'persona' : 'personas'}`),
+  '10+ personas',
+];
 
-const timeOptions = [
-  '6:00 PM',
-  '7:00 PM',
-  '8:00 PM',
-  '9:00 PM',
-  '10:00 PM',
-  '11:00 PM',
-] as const;
+const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
 ---
 
 <section
@@ -473,6 +464,26 @@ const timeOptions = [
               </p>
             </div>
           </form>
+
+          <!-- Pantalla de éxito (como producción) -->
+          <div
+            id="res-success"
+            class="hidden text-center py-10 sm:py-14"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            tabindex="-1"
+          >
+            <p class="font-display text-5xl sm:text-6xl text-secondary leading-none uppercase">¡Listo!</p>
+            <p id="res-success-text" class="font-body text-base sm:text-lg text-white/85 mt-4 text-pretty"></p>
+            <button
+              type="button"
+              id="res-success-reset"
+              class="mt-6 inline-flex items-center justify-center gap-2 py-2.5 px-5 border border-white/30 rounded-full font-body text-sm sm:text-base text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors"
+            >
+              Hacer otra reserva
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -490,7 +501,7 @@ const timeOptions = [
 </style>
 
 <script>
-  import { buildWhatsAppReserveUrl, WHATSAPP_PHONE } from '../../utils/whatsapp';
+  import { buildWhatsAppReserveUrl, peopleCount, WHATSAPP_PHONE } from '../../utils/whatsapp';
 
   const form = document.getElementById('reserve-form') as HTMLFormElement | null;
   const nameInput = document.getElementById('res-name') as HTMLInputElement | null;
@@ -874,16 +885,60 @@ const timeOptions = [
 
     const url = buildWhatsAppReserveUrl({
       name: nameInput?.value.trim() || '',
-      people: peopleInput?.value || '',
+      people: peopleCount(peopleInput?.value || ''),
       date: dateInput?.value || '',
       time: timeInput?.value || '',
     });
 
     window.open(url, '_blank', 'noopener,noreferrer');
 
-    if (feedbackEl) {
-      feedbackEl.textContent = 'Revisa el mensaje en WhatsApp y envíalo para completar tu solicitud.';
-      feedbackEl.classList.remove('hidden');
+    // Pantalla de éxito (mismo texto que producción)
+    const successEl = document.getElementById('res-success');
+    const successText = document.getElementById('res-success-text');
+    if (form && successEl && successText) {
+      const strong = (v: string) => {
+        const el = document.createElement('strong');
+        el.className = 'text-white';
+        el.textContent = v;
+        return el;
+      };
+      const name = nameInput?.value.trim() || '';
+      successText.replaceChildren(
+        'Tu reserva para ',
+        strong(peopleCount(peopleInput?.value || '')),
+        ' personas el ',
+        strong(dateInput?.value || '—'),
+        ' a las ',
+        strong(timeInput?.value || '—'),
+        ' está en cola. Te confirmamos por WhatsApp en minutos',
+        name ? `, ${name}.` : '.'
+      );
+      form.classList.add('hidden');
+      successEl.classList.remove('hidden');
+      successEl.focus();
     }
+  });
+
+  document.getElementById('res-success-reset')?.addEventListener('click', () => {
+    const successEl = document.getElementById('res-success');
+    if (!form || !successEl) return;
+    form.reset();
+    [peopleInput, timeInput, dateInput].forEach((input) => { if (input) input.value = ''; });
+    const placeholders: Array<[HTMLElement | null, string]> = [
+      [peopleDisplay as HTMLElement | null, 'Selecciona el número de personas'],
+      [timeDisplay as HTMLElement | null, 'Selecciona una hora'],
+      [dateDisplay as HTMLElement | null, 'Selecciona una fecha'],
+    ];
+    placeholders.forEach(([el, text]) => {
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add('text-white/70');
+      el.classList.remove('text-white');
+    });
+    form.querySelectorAll('[role="option"][aria-selected="true"]').forEach((opt) => opt.setAttribute('aria-selected', 'false'));
+    if (feedbackEl) { feedbackEl.classList.add('hidden'); feedbackEl.textContent = ''; }
+    successEl.classList.add('hidden');
+    form.classList.remove('hidden');
+    nameInput?.focus();
   });
 </script>
