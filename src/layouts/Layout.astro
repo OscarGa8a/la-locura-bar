@@ -90,6 +90,26 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || config.gtmId;
     <slot />
     <Analytics />
 
+    <!-- Alias de la V1: #reserve (indexado por Google) lleva a la sección #reservas -->
+    <script is:inline>
+      (function () {
+        var ALIAS = '#reserve';
+        function go(instant) {
+          if (location.hash.toLowerCase() !== ALIAS) return;
+          var target = document.getElementById('reservas');
+          if (!target) return;
+          // Misma posición que #reservas: scrollIntoView respeta su scroll-margin-top.
+          target.scrollIntoView({ behavior: instant ? 'instant' : 'smooth', block: 'start' });
+          // Deja la URL en el ancla real sin añadir entrada al historial.
+          try { history.replaceState(history.state, '', location.pathname + location.search + '#reservas'); } catch (e) {}
+        }
+        // Carga con #reserve: salto directo, igual que el navegador hace con #reservas.
+        if (document.readyState === 'complete') go(true);
+        else window.addEventListener('load', function () { go(true); }, { once: true });
+        window.addEventListener('hashchange', function () { go(false); });
+      })();
+    </script>
+
     <script>
       // Scroll Reveal Animation System
       (function() {

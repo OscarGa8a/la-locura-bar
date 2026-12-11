@@ -47,6 +47,11 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
   - Lighthouse móvil: 92 / 92 / 92 (LCP 3,0 · 3,0 · 3,1 s) y una 4.ª pasada 98 (LCP 2,1 s). Accessibility 100, Best Practices 100, SEO 100. Las pasadas de 92 coinciden con carga alta del equipo de pruebas; el retraso de render del LCP fue 2,18 s frente a 0,19 s en la 4.ª.
 - Capturas: `/workspace/la-locura-bar-review/v2-prod/`.
 
+## Alias #reserve → #reservas (11 dic 2026, autorizado por Oscar vía NEXUS a las 3:40 pm Bogotá)
+- Script ligero en `Layout.astro`: si la URL llega con `#reserve` (ancla de la V1 indexada por Google) al cargar, salta a `#reservas` en `load`; si `location.hash` cambia a `#reserve`, se desplaza con scroll suave. Usa `scrollIntoView` sobre `#reservas`, así respeta su `scroll-margin-top` (5rem), y luego deja la URL en `#reservas` con `history.replaceState` (sin entrada nueva en el historial).
+- Probado en local con Playwright a 1280 y 390: `#reservas`, carga con `#reserve` y `hashchange` a `#reserve` dejan `#reservas` a 80 px del borde superior, igual en los tres casos; CLS 0; sin errores de consola.
+- «7 de Agosto»: no aparece en ningún archivo del repo ni en producción (HTML, llms.txt, llms-full.txt). No hubo que cambiar nada.
+
 ## Pendiente
 - OK de Oscar recibido y lanzamiento hecho el 11 dic 2026 (ver «Lanzamiento a producción»).
 - Ajustes de espaciado finos según revisión visual de Oscar.
