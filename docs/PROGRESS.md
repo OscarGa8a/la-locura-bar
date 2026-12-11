@@ -22,6 +22,11 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - **Reservas:** «1 persona» / «N personas» en selector, mensaje de WhatsApp y pantalla de éxito; los lunes no se pueden elegir (tachados, `aria-disabled`, aviso en el calendario y validación); 1 a 10 + «10+»; `#reservas` con `z-20` porque la lista de horas quedaba tapada por la sección siguiente.
 - **JSON-LD:** Menu con sección «Otras bebidas» (agua $3.000, Gatorade $5.000). Meta description idéntica a la de producción.
 
+## Tercera ronda (10 dic 2026, pedida por NEXUS tras verificar 50f0f6f)
+- **Botón flotante de WhatsApp:** se oculta también en escritorio (se quitó el límite `max-md`) sobre Carta, Calculadora y Reservas, y ahora también sobre Experiencias (actividades) y Ubicación, en todos los anchos. Comprobado a 360, 390, 1280 y 1440: `data-suppressed=true` y opacidad 0 en esas secciones.
+- **Calendario de Reservas:** al abrir, si no cabe debajo del campo pero sí encima, abre hacia arriba; si no cabe entero en ninguno de los dos lados, desplaza la página para que se vea completo. Se recalcula al cambiar el tamaño de la ventana. Comprobado a 1280×800, 1366×768, 1024×768, 390×844 y 360×740 con el campo en tres posiciones: el calendario y el aviso de los lunes quedan dentro de la pantalla.
+- og-default.jpg: sin cambios (queda como está).
+
 ## Pendiente
 - OK de Oscar para llevar develop a main (no hecho: requiere aprobación explícita).
 - Ajustes de espaciado finos según revisión visual de Oscar.

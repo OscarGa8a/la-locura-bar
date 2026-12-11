@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '../../data/siteConfig';
   href={SITE_CONFIG.whatsappUrl}
   target="_blank"
   rel="noopener noreferrer"
-  class="group fixed bottom-4 right-4 md:bottom-7 md:right-7 z-40 flex items-center justify-center w-11 h-11 md:w-14 md:h-14 rounded-full bg-[#138A43] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary opacity-0 pointer-events-none translate-y-4 max-md:data-[suppressed=true]:opacity-0! max-md:data-[suppressed=true]:pointer-events-none!"
+  class="group fixed bottom-4 right-4 md:bottom-7 md:right-7 z-40 flex items-center justify-center w-11 h-11 md:w-14 md:h-14 rounded-full bg-[#138A43] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary opacity-0 pointer-events-none translate-y-4 data-[suppressed=true]:opacity-0! data-[suppressed=true]:pointer-events-none!"
   aria-label="Escribir por WhatsApp a La Locura Bar"
 >
   <!-- WhatsApp Icon SVG -->
@@ -37,15 +37,15 @@ import { SITE_CONFIG } from '../../data/siteConfig';
     }
   });
 
-  // En celular el botón tapa precios, el formulario y los botones de la Carta, la Calculadora y las Reservas.
-  // Esas secciones ya tienen sus propios botones de WhatsApp, así que ahí se oculta.
+  // El botón tapa precios, el formulario y los botones de la Carta, la Calculadora y las Reservas.
+  // Carta, Calculadora y Reservas tienen sus propios botones de WhatsApp, así que ahí se oculta.
   if (fab && 'IntersectionObserver' in window) {
     const overlapping = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? overlapping.add(e.target) : overlapping.delete(e.target)));
       fab.dataset.suppressed = overlapping.size > 0 ? 'true' : 'false';
     }, { threshold: 0.05 });
-    ['carta', 'calculadora', 'reservas'].forEach((id) => {
+    ['carta', 'calculadora', 'reservas', 'experiencias', 'ubicacion'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });

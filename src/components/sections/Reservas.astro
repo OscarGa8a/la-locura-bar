@@ -829,7 +829,35 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
       renderCalendar();
       dateTrigger.setAttribute('aria-expanded', 'true');
       datePopover.classList.remove('hidden');
+      placeDatePopover();
     }
+  });
+
+  // Coloca el calendario completo dentro de la pantalla: arriba del campo si no cabe abajo.
+  // Si no cabe entero ni arriba ni abajo, lo desplaza para que se vea.
+  function placeDatePopover() {
+    if (!datePopover || !dateTrigger) return;
+    datePopover.classList.remove('top-full', 'bottom-full', 'mt-1.5', 'mb-1.5');
+    datePopover.classList.add('top-full', 'mt-1.5');
+    const margin = 12;
+    const vh = window.innerHeight;
+    const trig = dateTrigger.getBoundingClientRect();
+    const popH = datePopover.getBoundingClientRect().height;
+    const fitsBelow = trig.bottom + 6 + popH <= vh - margin;
+    const fitsAbove = trig.top - 6 - popH >= margin;
+    if (!fitsBelow && fitsAbove) {
+      datePopover.classList.remove('top-full', 'mt-1.5');
+      datePopover.classList.add('bottom-full', 'mb-1.5');
+    }
+    const rect = datePopover.getBoundingClientRect();
+    if (rect.bottom > vh - margin) {
+      window.scrollBy({ top: rect.bottom - (vh - margin), behavior: 'auto' });
+    } else if (rect.top < margin) {
+      window.scrollBy({ top: rect.top - margin, behavior: 'auto' });
+    }
+  }
+  window.addEventListener('resize', () => {
+    if (datePopover && !datePopover.classList.contains('hidden')) placeDatePopover();
   });
 
   calPrevBtn?.addEventListener('click', (e) => {
