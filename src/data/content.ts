@@ -312,7 +312,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "¿Dónde queda La Locura Bar?",
     answer:
-      "La Locura Bar queda en CRA 30A # 10B 81, Barrio Embudo, en Villavicencio, Meta, Colombia.",
+      "La Locura Bar queda en la Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta, Colombia.",
   },
   {
     question: "¿Cuál es el horario de La Locura Bar?",

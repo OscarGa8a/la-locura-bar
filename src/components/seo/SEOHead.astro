@@ -48,7 +48,12 @@ const llmsUrl = siteUrl ? new URL('/llms.txt', siteUrl).href : undefined;
 const businessId = siteUrl ? `${siteUrl}/#business` : undefined;
 const organizationId = siteUrl ? `${siteUrl}/#organization` : undefined;
 const websiteId = siteUrl ? `${siteUrl}/#website` : undefined;
-const sameAs = [...socialNetworks.map((social) => social.href), config.googleMapsUrl];
+// Ficha de Google Business Profile (cid) + enlace corto de Maps + redes oficiales
+const sameAs = [
+  ...socialNetworks.map((social) => social.href),
+  config.googleMapsUrl,
+  'https://www.google.com/maps?cid=3956623058893744729',
+];
 const mapsUrl = config.googleMapsUrl;
 
 const organizationSchema = {
@@ -157,31 +162,6 @@ const menuSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Inicio',
-      item: homeUrl || 'https://lalocurabar.com.co/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Bares en Villavicencio',
-      item: locationUrl || 'https://lalocurabar.com.co/#ubicacion',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: config.siteName,
-      item: canonicalHref || 'https://lalocurabar.com.co/',
-    },
-  ],
-};
-
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': config.schemaType,
@@ -232,7 +212,7 @@ const localBusinessSchema = {
   ...(mapsUrl ? { hasMap: mapsUrl } : {}),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: config.address,
+    streetAddress: `${config.address}, ${config.neighborhood}`,
     addressLocality: config.addressLocality,
     addressRegion: config.addressRegion,
     postalCode: '500001',
@@ -272,7 +252,6 @@ const structuredData = [
   websiteSchema,
   localBusinessSchema,
   menuSchema,
-  breadcrumbSchema,
   ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
 ];
 ---
@@ -320,6 +299,6 @@ const structuredData = [
 <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
 
 <!-- Favicons -->
-<link rel="icon" type="image/x-icon" href="/favicon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
 <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
