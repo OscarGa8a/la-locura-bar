@@ -28,6 +28,8 @@ export interface ExperienceItem {
   titleLine2?: string;
   subtitle: string;
   image: string;
+  /** public ID de Cloudinary para generar srcset responsive */
+  publicId?: string;
   alt: string;
 }
 
@@ -57,7 +59,7 @@ export const SITE_CONFIG = {
   seo: {
     htmlLang: 'es-CO',
     locale: 'es_CO',
-    title: 'La Locura Bar en Villavicencio | Bolirana y música',
+    title: 'Bar con bolirana, baile y fútbol en Villavicencio | La Locura Bar',
     description:
       'Ven a La Locura Bar, en el barrio Embudo de Villavicencio. Bolirana, cerveza fría, música y eventos deportivos anunciados. Mira la carta y cómo llegar.',
     ogTitle: 'La Locura Bar · El parche empieza aquí',
@@ -126,6 +128,7 @@ export const SITE_CONFIG = {
         titleLine2: 'SE JUEGA AQUÍ.',
         subtitle: 'Bolirana con amigos, tiro, punto y revancha.',
         image: cldImage(REAL_PHOTOS.entradaNoche, { w: 1100, h: 825 }),
+        publicId: REAL_PHOTOS.entradaNoche,
         alt: 'Entrada de La Locura Bar de noche, con mesas y sillas en el andén.',
       },
       {
@@ -136,6 +139,7 @@ export const SITE_CONFIG = {
         titleLine2: 'LA CANCIÓN.',
         subtitle: 'El ambiente lo pones tú.',
         image: cldImage(REAL_PHOTOS.barra, { w: 800, h: 600 }),
+        publicId: REAL_PHOTOS.barra,
         alt: 'Barra de tragos de La Locura Bar iluminada con luces de colores.',
       },
       {
@@ -146,6 +150,7 @@ export const SITE_CONFIG = {
         titleLine2: 'SE VIVE EN GRANDE.',
         subtitle: 'Los partidos que no te puedes perder.',
         image: cldImage(REAL_PHOTOS.pantallasSeleccion, { w: 800, h: 600 }),
+        publicId: REAL_PHOTOS.pantallasSeleccion,
         alt: 'Clientes viendo un partido en las pantallas de La Locura Bar, decorado con los colores de la Selección.',
       },
     ] as ExperienceItem[],
@@ -161,7 +166,7 @@ export const SITE_CONFIG = {
     },
     categories: [
       { id: 'personal', label: 'Cervezas personales', sublabel: 'Individuales', icon: 'beer', description: 'Presentaciones individuales' },
-      { id: 'compartir', label: 'Para compartir', sublabel: 'Balde y torres', icon: 'bucket', description: 'Presentaciones para el parche' },
+      { id: 'compartir', label: 'Para compartir', sublabel: 'Litros y botellas grandes', icon: 'bucket', description: 'Presentaciones para el parche' },
       { id: 'licores', label: 'Licores', sublabel: 'Tragos y botellas', icon: 'bottle', description: 'Consulta las opciones disponibles' },
       { id: 'otras', label: 'Otras bebidas', sublabel: 'Sin alcohol y mixers', icon: 'martini', description: 'Bebidas no alcohólicas y mixers' },
     ] as const,

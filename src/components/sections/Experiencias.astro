@@ -2,6 +2,7 @@
 import { SITE_CONFIG } from '../../data/siteConfig';
 import { ACTIVITIES } from '../../data/content';
 import Icon from '../ui/Icon.astro';
+import { cldImage, cldSrcset } from '../../data/media';
 
 // Iconos V2 equivalentes a los de producción
 const ACTIVITY_ICONS: Record<string, string> = { target: 'star', ball: 'tv', music: 'music', beer: 'beer', dance: 'sparkle', users: 'users' };
@@ -44,7 +45,7 @@ const item3 = SITE_CONFIG.experiencias.items[2];
           <h2 class="font-display tracking-tight leading-[0.88] uppercase select-none text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem]">
             <span class="block text-white whitespace-nowrap">ENTRE CANCIONES</span>
             <span class="block text-primary whitespace-nowrap">Y REVANCHAS.</span>
-          </h2>
+          <span class="sr-only"> · Bolirana, baile y fútbol en un bar de Villavicencio</span></h2>
 
           <!-- Magenta Brush Underline (under Y REVANCHAS.) -->
           <div class="mt-1.5 sm:mt-2 w-[85%] sm:w-[90%] max-w-lg pointer-events-none select-none">
@@ -94,10 +95,12 @@ const item3 = SITE_CONFIG.experiencias.items[2];
           <!-- Mobile / Tablet (< lg): Standard Flat Rectangular Card -->
           <div class="lg:hidden group relative rounded-xl overflow-hidden bg-surface border border-white/10 min-h-[460px] md:min-h-[520px] flex flex-col justify-end p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
             <img
-              src={item1.image}
+              src={item1.publicId ? cldImage(item1.publicId, { w: 640, h: 832 }) : item1.image}
+              srcset={item1.publicId ? cldSrcset(item1.publicId, [480, 640, 800, 1100], 1.3) : undefined}
+              sizes="(min-width: 768px) 90vw, 92vw"
               alt={item1.alt}
-              width="900"
-              height="675"
+              width="640"
+              height="832"
               class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               loading="lazy"
               decoding="async"
@@ -200,10 +203,12 @@ const item3 = SITE_CONFIG.experiencias.items[2];
             <!-- Mobile / Tablet (< lg): Standard Flat Rectangular Card -->
             <div class="lg:hidden group relative rounded-xl overflow-hidden bg-surface border border-white/10 min-h-[240px] sm:min-h-[260px] flex-1 flex flex-col justify-end p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
               <img
-                src={item2.image}
+                src={item2.publicId ? cldImage(item2.publicId, { w: 640, h: 448 }) : item2.image}
+                srcset={item2.publicId ? cldSrcset(item2.publicId, [400, 640, 800, 1100], 0.7) : undefined}
+                sizes="(min-width: 768px) 90vw, 92vw"
                 alt={item2.alt}
-                width="900"
-                height="675"
+                width="640"
+                height="448"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 loading="lazy"
                 decoding="async"
@@ -302,10 +307,12 @@ const item3 = SITE_CONFIG.experiencias.items[2];
             <!-- Mobile / Tablet (< lg): Standard Flat Rectangular Card -->
             <div class="lg:hidden group relative rounded-xl overflow-hidden bg-surface border border-white/10 min-h-[240px] sm:min-h-[260px] flex-1 flex flex-col justify-end p-6 sm:p-8 transition-all duration-300 hover:border-white/20">
               <img
-                src={item3.image}
+                src={item3.publicId ? cldImage(item3.publicId, { w: 640, h: 448 }) : item3.image}
+                srcset={item3.publicId ? cldSrcset(item3.publicId, [400, 640, 800, 1100], 0.7) : undefined}
+                sizes="(min-width: 768px) 90vw, 92vw"
                 alt={item3.alt}
-                width="900"
-                height="675"
+                width="640"
+                height="448"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 loading="lazy"
                 decoding="async"
