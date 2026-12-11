@@ -247,7 +247,8 @@ const localBusinessSchema = {
   ...(llmsUrl ? { subjectOf: { '@type': 'DigitalDocument', name: 'AI-readable site summary', url: llmsUrl } } : {}),
 };
 
-const structuredData = [
+// Páginas noindex (404) no publican datos estructurados del negocio.
+const structuredData = noIndex ? [] : [
   organizationSchema,
   websiteSchema,
   localBusinessSchema,
@@ -273,7 +274,7 @@ const structuredData = [
 <meta name="geo.position" content={`${config.location.lat};${config.location.lng}`} />
 <meta name="ICBM" content={`${config.location.lat}, ${config.location.lng}`} />
 
-{canonicalHref && <link rel="canonical" href={canonicalHref} />}
+{canonicalHref && !noIndex && <link rel="canonical" href={canonicalHref} />}
 {sitemapUrl && <link rel="sitemap" href={sitemapUrl} />}
 
 <!-- Open Graph -->
@@ -296,7 +297,7 @@ const structuredData = [
 {absoluteOgImage && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
 <!-- Structured data -->
-<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+{structuredData.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>}
 
 <!-- Favicons -->
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />

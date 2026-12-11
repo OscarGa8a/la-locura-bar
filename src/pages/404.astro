@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { SITE_CONFIG } from '../data/siteConfig';
+---
+
+<Layout
+  title="Página no encontrada | La Locura Bar"
+  description="Esta página no existe. Vuelve al inicio de La Locura Bar, bar con bolirana en el Barrio Embudo de Villavicencio."
+  noIndex
+  preloadHero={false}
+>
+  <main
+    id="main-content"
+    class="relative min-h-[100svh] bg-[#0D0B0C] text-white flex items-center justify-center px-5 sm:px-8 py-16 overflow-hidden"
+  >
+    <div class="absolute inset-0 bg-radial from-primary/[0.12] via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-xl w-full text-center">
+      <a href="/" class="inline-block font-display text-xl sm:text-2xl tracking-wide uppercase text-paper hover:text-secondary mb-10">
+        LA LOCURA <span class="text-primary">BAR</span>
+      </a>
+
+      <p class="font-display text-[7rem] sm:text-[9rem] leading-none text-primary tracking-tight select-none" aria-hidden="true">404</p>
+
+      <h1 class="mt-2 font-display uppercase tracking-tight leading-[0.9] text-4xl sm:text-5xl text-white">
+        Esta mesa <span class="text-secondary">no existe.</span>
+      </h1>
+
+      <p class="mt-5 font-body text-sm sm:text-base text-white/80 leading-relaxed text-pretty">
+        La página que buscas no está o cambió de lugar. El parche sigue en el inicio: carta, reservas y cómo llegar.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <Button href="/" variant="primary" size="lg" class="justify-center gap-3">
+          <Icon name="chevron-left" size="sm" class="text-dark shrink-0" />
+          <span>Volver al inicio</span>
+        </Button>
+        <Button
+          href={SITE_CONFIG.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-event="whatsapp_consulta"
+          data-event-location="pagina_404"
+          variant="outline"
+          size="lg"
+          class="justify-center gap-3 border-white/25 text-white hover:border-primary/70"
+        >
+          <Icon name="whatsapp" size="sm" class="text-primary shrink-0" />
+          <span>Escríbenos</span>
+        </Button>
+      </div>
+
+      <p class="mt-10 font-body text-xs sm:text-sm text-white/60">
+        La Locura Bar · Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta ·
+        <a href={SITE_CONFIG.phoneHref} data-event="phone_click" data-event-location="pagina_404" class="text-secondary hover:underline">{SITE_CONFIG.phoneDisplay}</a>
+      </p>
+    </div>
+  </main>
+</Layout>
