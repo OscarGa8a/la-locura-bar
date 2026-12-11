@@ -964,7 +964,7 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
     const w = window as unknown as { dataLayer?: unknown[]; _loadGTM?: () => void };
     w.dataLayer = w.dataLayer || [];
     w.dataLayer.push({ event: 'reserve_submit', personas, dia_semana, hora, cta_location: 'reservas_formulario' });
-    w.dataLayer.push({ event: 'whatsapp_reserva', personas, dia_semana, hora, cta_location: 'reservas_formulario', destination_url: url });
+    w.dataLayer.push({ event: 'whatsapp_reserva', personas, dia_semana, hora, cta_location: 'reservas_formulario' });
     if (typeof w._loadGTM === 'function') w._loadGTM();
 
     window.open(url, '_blank', 'noopener,noreferrer');
