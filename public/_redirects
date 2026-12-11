@@ -1,0 +1,2 @@
+# /sitemap.xml no existe: @astrojs/sitemap genera /sitemap-index.xml
+/sitemap.xml /sitemap-index.xml 301
