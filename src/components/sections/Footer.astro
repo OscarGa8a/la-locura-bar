@@ -105,6 +105,8 @@ const exploreIconMap: Record<string, string> = {
             <li class="lg:border-b lg:border-white/12 lg:last:border-b-0">
               <a
                 href={social.href}
+                data-event="social_click"
+                data-event-location={`footer_${social.name.toLowerCase()}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visitar perfil oficial de ${social.name} de La Locura Bar (se abre en una nueva pestaña)`}

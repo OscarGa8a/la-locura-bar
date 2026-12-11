@@ -952,6 +952,21 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
       time: timeInput?.value || '',
     });
 
+    // Medición (GTM/GA4): antes de abrir WhatsApp. Sin datos personales (no se envía el nombre).
+    const peopleLabel = peopleInput?.value || '';
+    const peopleRaw = peopleLabel.replace(/\s*personas?$/i, '').trim();
+    const personas = /^\d+$/.test(peopleRaw) ? Number(peopleRaw) : peopleRaw;
+    const isoDate = dateInput?.value || '';
+    const [yy, mm, dd] = isoDate.split('-').map(Number);
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const dia_semana = isoDate ? DIAS[new Date(yy, mm - 1, dd).getDay()] : '';
+    const hora = timeInput?.value || '';
+    const w = window as unknown as { dataLayer?: unknown[]; _loadGTM?: () => void };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: 'reserve_submit', personas, dia_semana, hora, cta_location: 'reservas_formulario' });
+    w.dataLayer.push({ event: 'whatsapp_reserva', personas, dia_semana, hora, cta_location: 'reservas_formulario', destination_url: url });
+    if (typeof w._loadGTM === 'function') w._loadGTM();
+
     window.open(url, '_blank', 'noopener,noreferrer');
 
     // Pantalla de éxito (mismo texto que producción)

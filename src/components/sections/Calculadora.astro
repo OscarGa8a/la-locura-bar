@@ -270,6 +270,9 @@ const categories = SITE_CONFIG.carta.categories;
                 <!-- WhatsApp Share Button -->
                 <a
                   id="btn-whatsapp-share"
+                  data-event="whatsapp_calculadora"
+                  data-event-location="calculadora_ticket"
+                  data-event-param-total-estimado="0"
                   aria-disabled="true"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -350,6 +353,8 @@ const categories = SITE_CONFIG.carta.categories;
         }
       });
 
+      // Total real para la medición del clic (data-event-param-total-estimado → total_estimado)
+      shareBtn?.setAttribute('data-event-param-total-estimado', String(total));
       if (totalDisplay) {
         totalDisplay.textContent = formatCOPClient(total);
       }

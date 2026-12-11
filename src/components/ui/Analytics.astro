@@ -20,11 +20,23 @@
       const label = target.textContent?.trim() || target.getAttribute('aria-label') || '';
       const destination = target instanceof HTMLAnchorElement ? target.href : (target.getAttribute('href') || '');
 
+      // Parámetros extra: data-event-param-<nombre>="valor" (p. ej. total_estimado en la calculadora).
+      // Se leen en el momento del clic, así llevan el valor real.
+      const params = {};
+      for (const attr of Array.from(target.attributes)) {
+        if (attr.name.indexOf('data-event-param-') === 0) {
+          const key = attr.name.slice('data-event-param-'.length).replace(/-/g, '_');
+          const num = Number(attr.value);
+          params[key] = attr.value !== '' && !Number.isNaN(num) ? num : attr.value;
+        }
+      }
+
       const detail = {
         event: ctaType,
         location,
         label,
         destination,
+        ...params,
       };
 
       // Disparar evento de ventana para integraciones personalizadas
@@ -37,6 +49,7 @@
         cta_location: location,
         cta_label: label,
         destination_url: destination,
+        ...params,
       });
 
       // Si GTM aún no se ha cargado por idle, forzar carga inmediata en conversión
