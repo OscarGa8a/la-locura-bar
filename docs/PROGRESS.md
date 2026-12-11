@@ -27,6 +27,13 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - **Calendario de Reservas:** al abrir, si no cabe debajo del campo pero sí encima, abre hacia arriba; si no cabe entero en ninguno de los dos lados, desplaza la página para que se vea completo. Se recalcula al cambiar el tamaño de la ventana. Comprobado a 1280×800, 1366×768, 1024×768, 390×844 y 360×740 con el campo en tres posiciones: el calendario y el aviso de los lunes quedan dentro de la pantalla.
 - og-default.jpg: sin cambios (queda como está).
 
+## Cuarta ronda (11 dic 2026, aprobada por Oscar vía NEXUS sobre d0e0395)
+- **Medición de clics:** `data-event` + `data-event-location` en el botón flotante, la FAQ, la Ubicación y la 404 (`whatsapp_consulta`), el botón de la calculadora (`whatsapp_calculadora`, con `data-event-param-total-estimado` actualizado con el total real), el mapa y los botones Google Maps/Waze (`maps_como_llegar`), los `tel:` (`phone_click`) y las redes del footer (`social_click`). `Analytics.astro` sigue empujando `conversion_click` (mismo formato que producción, `cta_type` = data-event) y ahora añade los `data-event-param-*` (p. ej. `total_estimado`). Reservas empuja `reserve_submit` y `whatsapp_reserva` con `personas`, `dia_semana` y `hora` antes de abrir WhatsApp (sin el nombre: no se envían datos personales). El header no tiene botón de WhatsApp (solo «Reserva tu mesa» → #reservas), así que no lleva evento.
+- **Mapa:** sin iframe. Imagen propia `/images/mapa-la-locura-bar.webp` (1000×750, ~31 KB) dibujada con las calles reales de OpenStreetMap (API oficial de OSM, datos ODbL) y atribución «© OpenStreetMap contributors»; pin en 4.1264921,-73.628148 sobre la Carrera 30A. Script en `/workspace/la-locura-bar-fix-work/map/render.py` (fuera del repo). Clic → https://maps.app.goo.gl/cALLfS7GvzKurkEx7. Botón Waze nuevo.
+- **SEO local:** title de producción «Bar con bolirana, baile y fútbol en Villavicencio | La Locura Bar»; H1 con línea «Bar con bolirana en Villavicencio»; H2 con contexto local en texto solo para lectores de pantalla (`sr-only`), para no cambiar el diseño. NAP visible con `tel:+573180429823` en Ubicación y footer. Dirección unificada «Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta» (también `streetAddress` del JSON-LD). JSON-LD: cid de Google Maps en `sameAs`, sin `BreadcrumbList`, sin `aggregateRating`. llms.txt y llms-full.txt reescritos en español con el copy V2, las 8 FAQ, el teléfono y fecha 2026-12-11.
+- **Salud técnica:** `src/pages/404.astro` (noindex, sin canonical ni JSON-LD, botón al inicio). `/sitemap.xml` → 301 `/sitemap-index.xml` en `public/_redirects`; se quitó del `_headers` la regla que forzaba `application/xml` en `/sitemap.xml` (como no existía el archivo, Cloudflare servía la home como XML). Favicon `type="image/png"`. Borrados 7 componentes sin uso (About, Activities, BillCalculator, Events, MenuOverlay, MenuSection, Reserve) y `vercel.json`. Tarjetas móviles de Experiencias con `srcset` recortado al tamaño real (img2, img3, img5).
+- **«Balde y torres»:** no existe en `main` (allí «para compartir» son Águila Litro, Club Colombia 850 ml, Poker Litro y Costeña 750 ml). Se cambió el subtítulo de la pestaña a «Litros y botellas grandes».
+
 ## Pendiente
 - OK de Oscar para llevar develop a main (no hecho: requiere aprobación explícita).
 - Ajustes de espaciado finos según revisión visual de Oscar.
@@ -41,6 +48,8 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - Hero: copia local en WebP de img1_wfnleb (misma foto real de Cloudinary) porque desde Cloudinary el LCP móvil quedaba en 3,7–4,3 s; el resto de fotos y el video siguen saliendo de Cloudinary.
 
 ## Dudas para Oscar
+- Producción muestra el teléfono +57 318 042 9823 como texto (3 veces) pero sin enlace `tel:`; en develop ahora es clicable. Es el mismo número que el WhatsApp.
+- H2: el contexto local va en `sr-only`. Si Oscar lo prefiere visible, se puede pasar a los antetítulos (eyebrows).
 - (Pendiente de Oscar, NO tocado) botellitas ilustradas de la calculadora y foto de la bolirana.
 - Se borró `og-default.jpg`: si alguien tiene guardada la URL antigua de la imagen social de producción, tras el merge dejaría de existir (el og:image nuevo es `/images/og/og-la-locura-bar.jpg`).
 - No hay foto real de la mesa de bolirana: la tarjeta «La revancha se juega aquí» usa la foto de la entrada de noche (img2). ¿Hay foto real de la bolirana?
