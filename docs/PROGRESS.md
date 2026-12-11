@@ -34,8 +34,21 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - **Salud técnica:** `src/pages/404.astro` (noindex, sin canonical ni JSON-LD, botón al inicio). `/sitemap.xml` → 301 `/sitemap-index.xml` en `public/_redirects`; se quitó del `_headers` la regla que forzaba `application/xml` en `/sitemap.xml` (como no existía el archivo, Cloudflare servía la home como XML). Favicon `type="image/png"`. Borrados 7 componentes sin uso (About, Activities, BillCalculator, Events, MenuOverlay, MenuSection, Reserve) y `vercel.json`. Tarjetas móviles de Experiencias con `srcset` recortado al tamaño real (img2, img3, img5).
 - **«Balde y torres»:** no existe en `main` (allí «para compartir» son Águila Litro, Club Colombia 850 ml, Poker Litro y Costeña 750 ml). Se cambió el subtítulo de la pestaña a «Litros y botellas grandes».
 
+## Lanzamiento a producción (11 dic 2026, OK explícito de Oscar vía NEXUS a la 1:06 pm Bogotá)
+- `main` pasó de 405e983 a **d475ab4** por fast-forward (`git push origin d475ab4:main`). Sin force-push, sin borrar ramas, sin tocar DNS.
+- Deploy de producción en Cloudflare Pages: **0eab0639-023b-4c1b-a3d5-337237b276b7**, terminado a las 1:08:16 pm Bogotá (18:08:16 UTC).
+- Verificado en vivo en https://lalocurabar.com.co:
+  - `/` 200, `text/html; charset=utf-8`, sin `X-Robots-Tag`; meta robots `index, follow, max-image-preview:large`.
+  - `/esta-ruta-no-existe-404/` → 404 real (página «Página no encontrada», noindex).
+  - `/sitemap.xml` → 301 → `/sitemap-index.xml` (200); `/sitemap-0.xml` 200.
+  - `/llms.txt` y `/llms-full.txt` 200, en español, con la frase de desambiguación y «Última actualización: 2026-12-11».
+  - `og:image` = `https://lalocurabar.com.co/images/og/og-la-locura-bar.jpg` → 200 `image/jpeg` (124.956 bytes). `/og-la-locura-bar.jpg` → 404. El antiguo `/og-default.jpg` → 404.
+  - Mapa `/images/mapa-la-locura-bar.webp` 200 (30.802 bytes); 0 iframes de mapa en el DOM (el único `<iframe>` del HTML es el `<noscript>` de GTM); botón Waze; 2 enlaces `tel:+573180429823`; 12 `data-event`.
+  - Lighthouse móvil: 92 / 92 / 92 (LCP 3,0 · 3,0 · 3,1 s) y una 4.ª pasada 98 (LCP 2,1 s). Accessibility 100, Best Practices 100, SEO 100. Las pasadas de 92 coinciden con carga alta del equipo de pruebas; el retraso de render del LCP fue 2,18 s frente a 0,19 s en la 4.ª.
+- Capturas: `/workspace/la-locura-bar-review/v2-prod/`.
+
 ## Pendiente
-- OK de Oscar para llevar develop a main (no hecho: requiere aprobación explícita).
+- OK de Oscar recibido y lanzamiento hecho el 11 dic 2026 (ver «Lanzamiento a producción»).
 - Ajustes de espaciado finos según revisión visual de Oscar.
 
 ## Decisiones
