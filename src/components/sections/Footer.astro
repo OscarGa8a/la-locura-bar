@@ -92,6 +92,21 @@ const exploreIconMap: Record<string, string> = {
         <p class="mt-4 sm:mt-5 font-body text-sm sm:text-base text-white/80 max-w-sm mx-auto lg:mx-0 leading-relaxed text-pretty">
           {SITE_CONFIG.footer.description}
         </p>
+
+        <!-- NAP visible y consistente (mismo dato que Ubicación y JSON-LD) -->
+        <address class="not-italic mt-5 font-body text-sm text-white/80 leading-relaxed select-text">
+          <span class="block font-semibold text-white">La Locura Bar</span>
+          <span class="block">Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta</span>
+          <a
+            href={SITE_CONFIG.phoneHref}
+            data-event="phone_click"
+            data-event-location="footer_telefono"
+            class="inline-flex items-center gap-2 mt-1 font-semibold text-secondary hover:text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded"
+          >
+            <Icon name="phone" size="sm" class="shrink-0" />
+            {SITE_CONFIG.phoneDisplay}
+          </a>
+        </address>
       </div>
 
       <!-- Column 2: Official Social Networks (3-card row on mobile, vertical divider list on desktop) -->

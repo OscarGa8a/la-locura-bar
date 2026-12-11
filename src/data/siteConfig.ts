@@ -43,8 +43,11 @@ export const SITE_CONFIG = {
   department: 'Meta',
   country: 'Colombia',
   neighborhood: 'Barrio Embudo',
-  address: 'Cra. 30A #10B-81, barrio Embudo, Villavicencio, Meta.',
+  address: 'Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta.',
   googleMapsUrl: 'https://maps.app.goo.gl/cALLfS7GvzKurkEx7',
+  wazeUrl: 'https://waze.com/ul?ll=4.1264921,-73.628148&navigate=yes',
+  phoneHref: 'tel:+573180429823',
+  phoneDisplay: '+57 318 042 9823',
   phone: '3180429823',
   whatsappNumber: '+57 318 042 9823',
   whatsappUrl: buildWhatsAppGeneralUrl(),
@@ -202,7 +205,7 @@ export const SITE_CONFIG = {
       {
         id: 'faq-1',
         question: '¿Dónde queda La Locura Bar?',
-        answer: 'La Locura Bar queda en CRA 30A # 10B 81, Barrio Embudo, en Villavicencio, Meta, Colombia.',
+        answer: 'La Locura Bar queda en la Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta, Colombia.',
       },
       {
         id: 'faq-2',
@@ -260,12 +263,15 @@ export const SITE_CONFIG = {
     description:
       'Estamos en el barrio Embudo, Villavicencio. Consulta la ruta antes de salir y nos vemos en el parche.',
     addressLabel: 'DIRECCIÓN',
-    address: 'Cra. 30A #10B-81, barrio Embudo, Villavicencio, Meta.',
+    address: 'Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta.',
     ctaMaps: 'Cómo llegar en Google Maps',
+    ctaWaze: 'Ir con Waze',
+    phoneLabel: 'TELÉFONO / WHATSAPP',
     ctaWhatsApp: 'Consultar por WhatsApp',
     image: cldImage(REAL_PHOTOS.fachadaDia, { w: 1000 }),
     imageAlt: 'Ubicación de La Locura Bar en el barrio Embudo, Villavicencio.',
-    mapTitle: 'Mapa de ubicación de La Locura Bar en el barrio Embudo, Villavicencio.',
+    mapAlt:
+      'Mapa de La Locura Bar, Cra. 30A #10B-81, Barrio Embudo, Villavicencio, Meta: pin sobre la Carrera 30A. Abre Google Maps.',
   },
 
   footer: {
