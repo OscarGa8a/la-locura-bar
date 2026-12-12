@@ -51,8 +51,7 @@ const heroDesktopSrcset = '/images/real/hero-img1-960.webp 960w, /images/real/he
   <!-- Content Layer: Anchored to the bottom on mobile, centered on desktop -->
   <div data-hero-copy class="relative z-10 max-w-7xl mx-auto w-full mt-auto md:my-auto will-change-transform">
     <div class="max-w-2xl lg:max-w-3xl">
-      <!-- Indicador de horario (recuperado de producción: «EN VIVO · ABIERTO HOY»).
-           Los lunes el bar cierra: el script cambia el texto según la hora de Bogotá. -->
+      <!-- Indicador de horario: el bar abre todos los días desde las 6:00 PM -->
       <div
         class="flex items-center gap-2 w-fit px-3 py-1 mb-3 sm:mb-4 rounded-full border border-primary/80 bg-black/55 backdrop-blur-sm"
         data-open-today
@@ -123,14 +122,3 @@ const heroDesktopSrcset = '/images/real/hero-img1-960.webp 960w, /images/real/he
     <span class="w-10 h-px bg-secondary/80"></span>
   </div>
 </section>
-
-<script>
-  // «ABIERTO HOY» solo de martes a domingo (lunes cerrado), según la hora de Bogotá.
-  const badgeText = document.querySelector<HTMLElement>('[data-open-today-text]');
-  if (badgeText) {
-    const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Bogota' }).format(new Date());
-    if (weekday === 'Mon') {
-      badgeText.textContent = 'HOY LUNES CERRADO · ABRIMOS EL MARTES 6 PM';
-    }
-  }
-</script>

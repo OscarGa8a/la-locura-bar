@@ -66,11 +66,11 @@ export const config = {
 	},
 	geoRegion: "CO-MET",
 	geoPlacename: "Villavicencio",
-	openingHours: ["Tu-We 18:00-02:00", "Th-Sa 18:00-04:00", "Su 18:00-22:00"],
+	openingHours: ["Mo-We 18:00-02:00", "Th-Sa 18:00-04:00", "Su 18:00-22:00"],
 	openingHoursSpecification: [
 		{
 			"@type": "OpeningHoursSpecification",
-			dayOfWeek: ["Tuesday", "Wednesday"],
+			dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
 			opens: "18:00",
 			closes: "02:00",
 		},
@@ -87,7 +87,7 @@ export const config = {
 			closes: "22:00",
 		},
 	],
-	horario1Text: "MAR a MIE · 6:00 PM a 2:00 AM",
+	horario1Text: "LUN a MIE · 6:00 PM a 2:00 AM",
 	horario2Text: "JUE a SAB · 6:00 PM a 4:00 AM",
-	horario3Text: "Domingos cerramos a las 10 PM · Lunes cerrado",
+	horario3Text: "DOM · 6:00 PM a 10:00 PM · Abiertos todos los días",
 };
