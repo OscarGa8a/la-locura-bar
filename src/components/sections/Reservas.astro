@@ -939,8 +939,19 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
     const hora = timeInput?.value || '';
     const w = window as unknown as { dataLayer?: unknown[]; _loadGTM?: () => void };
     w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event: 'reserve_submit', personas, dia_semana, hora, cta_location: 'reservas_formulario' });
-    w.dataLayer.push({ event: 'whatsapp_reserva', personas, dia_semana, hora, cta_location: 'reservas_formulario' });
+    // Mismo formato que Analytics.astro: GTM escucha `conversion_click` y usa `cta_type` como nombre en GA4.
+    // destination_url va sin parámetros: el texto del enlace de WhatsApp incluye el nombre del cliente.
+    w.dataLayer.push({
+      event: 'conversion_click',
+      cta_type: 'whatsapp_reserva',
+      cta_location: 'reservas_formulario',
+      cta_label: 'Solicitar por WhatsApp',
+      // Solo la base del enlace (sin el texto con nombre, personas, fecha y hora).
+      destination_url: url.split('?')[0],
+      personas,
+      dia_semana,
+      hora,
+    });
     if (typeof w._loadGTM === 'function') w._loadGTM();
 
     window.open(url, '_blank', 'noopener,noreferrer');

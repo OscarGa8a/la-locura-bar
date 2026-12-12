@@ -52,6 +52,12 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - Probado en local con Playwright a 1280 y 390: `#reservas`, carga con `#reserve` y `hashchange` a `#reserve` dejan `#reservas` a 80 px del borde superior, igual en los tres casos; CLS 0; sin errores de consola.
 - Barrio descartado por Oscar (cercanía): no aparece en ningún archivo del repo ni en producción (HTML, llms.txt, llms-full.txt). No hubo que cambiar nada.
 
+## Tracking del formulario de reservas (12 dic 2026, autorizado por Oscar vía NEXUS a las 2:42 pm Bogotá)
+- `main` había avanzado: Oscar fusionó el PR #27 (Scrolltide y horario de 7 días, 0c608d5, 11 dic 10:56 pm Bogotá) sin pasar por `develop`. Se integró `main` en `develop` con un merge (28f4ce4) antes de este ajuste, para no perder ese trabajo.
+- Reservas: el submit empujaba `reserve_submit` y `whatsapp_reserva`, que GTM no escucha. Ahora empuja un solo objeto `{ event: 'conversion_click', cta_type: 'whatsapp_reserva', cta_location: 'reservas_formulario', cta_label: 'Solicitar por WhatsApp', destination_url: 'https://wa.me/573180429823', personas, dia_semana, hora }`. Se quitaron los dos eventos anteriores.
+- `destination_url` va sin los parámetros del enlace porque el texto de WhatsApp incluye el nombre del cliente (dato personal). Si Marketing lo necesita completo, hay que decidirlo.
+- Auditoría: el botón de Waze ya tenía `data-event="maps_como_llegar"` y `data-event-location="ubicacion_boton_waze"`, y en vivo empuja `conversion_click`. Todos los enlaces de WhatsApp (calculadora, FAQ, ubicación, FAB, 404) tienen `data-event`. El único control de WhatsApp sin `data-event` es el botón de envío de Reservas, que es un `<button>` y se mide desde el script del formulario (solo cuando la validación pasa). No se le puso `data-event` para no contar clics con el formulario incompleto ni duplicar el evento.
+
 ## Pendiente
 - OK de Oscar recibido y lanzamiento hecho el 11 dic 2026 (ver «Lanzamiento a producción»).
 - Ajustes de espaciado finos según revisión visual de Oscar.
