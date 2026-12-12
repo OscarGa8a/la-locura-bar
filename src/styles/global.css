@@ -48,15 +48,78 @@
 
 /* Base resets & layout */
 html {
-  scroll-behavior: smooth;
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Scrolltide AI Studio — reveals (patterns/reveals.md) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.72s var(--ease-editorial),
+    transform 0.72s var(--ease-editorial);
+  transition-delay: calc(var(--i, 0) * 65ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scrolltide AI Studio — pinned sideways reel stage (patterns/reel.md) */
+.reel-stage {
+  position: relative;
+}
+
+.reel-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reel-track {
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+.reel-card {
+  flex: none;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.reel-img {
+  will-change: transform;
+}
+
+/* Reduced motion: keep content visible immediately and disable ambient motion */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reel-card,
+  .reel-img,
+  [data-parallax],
+  [data-hero-media],
+  [data-hero-copy] {
+    will-change: auto;
+  }
 }
 
 /* Offset for fixed header navigation */

@@ -13,7 +13,7 @@ const categories = SITE_CONFIG.carta.categories;
   aria-label="Carta de Bebidas"
 >
   <!-- Background Chalk Watermark "48" (Bottom-Left) -->
-  <div class="absolute -bottom-10 -left-10 sm:bottom-0 sm:left-0 z-0 pointer-events-none select-none opacity-25 lg:opacity-35">
+  <div data-parallax="-30" class="absolute -bottom-10 -left-10 sm:bottom-0 sm:left-0 z-0 pointer-events-none select-none opacity-25 lg:opacity-35 will-change-transform">
     <img
       src="/images/v2/esencia_chalk48.webp"
       alt=""
@@ -41,7 +41,7 @@ const categories = SITE_CONFIG.carta.categories;
   </div>
 
   <!-- Top-Right Magenta Graffiti Crown -->
-  <div class="absolute top-3 sm:top-6 right-4 sm:right-6 lg:right-14 z-0 pointer-events-none select-none">
+  <div data-parallax="26" class="absolute top-3 sm:top-6 right-4 sm:right-6 lg:right-14 z-0 pointer-events-none select-none will-change-transform">
     <img
       src="/images/v2/esencia_crown.webp"
       alt=""
@@ -56,7 +56,7 @@ const categories = SITE_CONFIG.carta.categories;
 
   <div class="max-w-7xl mx-auto relative z-10">
     <!-- Section Header (Editorial layout matching desktop mockup) -->
-    <div class="flex flex-col md:flex-row md:items-end justify-start mb-8 sm:mb-10 lg:mb-12 gap-5 md:gap-8 lg:gap-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-start mb-8 sm:mb-10 lg:mb-12 gap-5 md:gap-8 lg:gap-12" data-reveal style="--i: 0">
       <div>
         <!-- Eyebrow (Accessible magenta on cream) -->
         <span class="block font-body text-xs sm:text-sm font-bold tracking-[0.22em] text-accent uppercase mb-2 sm:mb-3">

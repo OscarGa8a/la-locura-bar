@@ -216,7 +216,7 @@ export const SITE_CONFIG = {
         id: 'faq-2',
         question: '¿Cuál es el horario de La Locura Bar?',
         answer:
-          'La Locura Bar abre de martes a miércoles de 6:00 PM a 2:00 AM, de jueves a sábado de 6:00 PM a 4:00 AM y los domingos de 6:00 PM a 10:00 PM. Los lunes está cerrado.',
+          'La Locura Bar abre todos los días: de lunes a miércoles de 6:00 PM a 2:00 AM, de jueves a sábado de 6:00 PM a 4:00 AM y los domingos de 6:00 PM a 10:00 PM.',
       },
       {
         id: 'faq-3',
