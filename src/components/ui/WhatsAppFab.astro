@@ -47,7 +47,7 @@ import { SITE_CONFIG } from '../../data/siteConfig';
       entries.forEach((e) => (e.isIntersecting ? overlapping.add(e.target) : overlapping.delete(e.target)));
       fab.dataset.suppressed = overlapping.size > 0 ? 'true' : 'false';
     }, { threshold: 0.05 });
-    ['carta', 'calculadora', 'reservas', 'experiencias', 'ubicacion'].forEach((id) => {
+    ['galeria', 'carta', 'calculadora', 'reservas', 'experiencias', 'ubicacion'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });

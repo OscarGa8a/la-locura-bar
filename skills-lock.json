@@ -1,144 +1,151 @@
 {
-  "version": 1,
   "skills": {
     "accessibility": {
+      "computedHash": "",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "bffe3d08cfe92ebad63699f74ce29e35c19850ebfbf474c1463183cfe34d6a09"
+      "sourceType": "autoskills-registry"
     },
     "ai-seo": {
-      "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/ai-seo/SKILL.md",
-      "computedHash": "2b2dc6fe6156b9338e1b181670b1c3e2b215d980327f3bbd5aff9d069decd56d"
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "animate": {
+      "computedHash": "",
       "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "animation-vocabulary": {
+      "computedHash": "",
       "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "apple-design": {
+      "computedHash": "",
       "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "astro": {
+      "computedHash": "",
       "source": "astrolicious/agent-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2afd3a02edf4374598ce471dabb1ab5638851dbf7b82d0bb36f1019331eafb54"
+      "sourceType": "autoskills-registry"
     },
     "brandkit": {
+      "computedHash": "",
       "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "brutalist-skill": {
+      "computedHash": "",
       "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "emil-design-eng": {
+      "computedHash": "",
       "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "find-animation-opportunities": {
+      "computedHash": "",
       "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "find-skills": {
+      "computedHash": "",
       "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "frontend-design": {
+      "computedHash": "",
       "source": "anthropics/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "82fb11a63fb1e35ee2469516ed02d54695f783115b1540c0e783197af4240a3a"
+      "sourceType": "autoskills-registry"
     },
     "impeccable": {
+      "computedHash": "",
       "source": "pbakaus/impeccable",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "improve-animations": {
+      "computedHash": "",
       "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "minimalist-skill": {
+      "computedHash": "",
       "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "nodejs-backend-patterns": {
+      "computedHash": "",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "710a5e6f83c46e8f6c43356df55c143a7375c4414559a581654ce51709138c55"
+      "sourceType": "autoskills-registry"
     },
     "nodejs-best-practices": {
+      "computedHash": "",
       "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "7361ab02fb6b09913e3bdd9cf61c629ed6c17de9485e6a781054e5d437ccfc29"
+      "sourceType": "autoskills-registry"
     },
     "redesign-skill": {
+      "computedHash": "",
       "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "review-animations": {
+      "computedHash": "",
       "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "schema": {
-      "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/schema/SKILL.md",
-      "computedHash": "2f4807070c77b5c52af3a7e56d2ca5ee12ae2fd8b749d76ab68d3de40f323e78"
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "scrolltide-ai-studio": {
+      "commit": "c8f31ea93ee21ffc1531f7acdcc9a76d9775f062",
+      "computedHash": "4176be683f9b3d9b4dec21f3d367a6667dcb5b0b8181156b7e2aacf584e2944e",
+      "skillPath": "skills/scrolltide-ai-studio/SKILL.md",
+      "source": "scrolltide/ai-studio-skill",
+      "sourceType": "github"
     },
     "seo": {
+      "computedHash": "",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c184da724d1c61ad077f27418ea8e7e88fd54bcdf98165e18be7e4681cbd5e20"
+      "sourceType": "autoskills-registry"
     },
     "seo-audit": {
-      "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/seo-audit/SKILL.md",
-      "computedHash": "01f9f8a3feb3ea69c6c212d61189c610f96ef2cc363adc27fd314d78254bf6ae"
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/skill-creator/SKILL.md",
-      "computedHash": "5ea13a6d9f0d4bb694405d79acd00cadec0d21bb138c4dd10fcf3c500cb835c2"
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "soft-skill": {
+      "computedHash": "",
       "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "tailwind-css-patterns": {
+      "computedHash": "",
       "source": "giuseppe-trisciuoglio/developer-kit",
-      "sourceType": "autoskills-registry",
-      "computedHash": "8fd534b64b3f305ade80c207e2f9ba4338d5e409e355af9f724c36764b6709c1"
+      "sourceType": "autoskills-registry"
     },
     "taste-skill": {
+      "computedHash": "",
       "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "installed"
+      "sourceType": "github"
     },
     "typescript-advanced-types": {
+      "computedHash": "",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "5ca0e177c6aaaba1889255691224daafdb7d71f317cc70bede1590d3907ded42"
+      "sourceType": "autoskills-registry"
     }
-  }
+  },
+  "version": 2
 }

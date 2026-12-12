@@ -14,7 +14,8 @@ const navItems = [
 
 <header
   id="header-global"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-gradient-to-b from-black/90 via-black/60 to-transparent py-4 px-4 sm:px-6 lg:px-10"
+  data-scrolled="false"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-gradient-to-b from-black/90 via-black/60 to-transparent py-4 px-4 sm:px-6 lg:px-10 data-[scrolled=true]:bg-background/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:shadow-xl data-[scrolled=true]:border-b data-[scrolled=true]:border-line/40 data-[scrolled=true]:py-3"
 >
   <div class="max-w-7xl mx-auto flex items-center justify-between">
     <!-- Official Logo Graphic -->
@@ -40,16 +41,16 @@ const navItems = [
           <li>
             <a
               href={item.href}
-              class={`py-1.5 transition-colors relative ${
-                item.active
-                  ? 'text-text font-bold'
-                  : 'text-muted hover:text-text'
-              }`}
+              data-nav-link
+              data-active={item.active ? 'true' : 'false'}
+              aria-current={item.active ? 'location' : undefined}
+              class="group/nav py-1.5 transition-colors relative text-muted hover:text-text data-[active=true]:text-text data-[active=true]:font-bold"
             >
               {item.label}
-              {item.active && (
-                <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full"></span>
-              )}
+              <span
+                aria-hidden="true"
+                class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full origin-left scale-x-0 transition-transform duration-300 group-data-[active=true]/nav:scale-x-100"
+              ></span>
             </a>
           </li>
         ))}
@@ -75,6 +76,10 @@ const navItems = [
         <Icon name="menu" size="lg" />
       </button>
     </div>
+  </div>
+  <!-- Scrolltide global scroll progress hairline -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-white/10 overflow-hidden" aria-hidden="true">
+    <div data-scroll-progress class="h-full w-full bg-primary origin-left" style="transform: scaleX(0);"></div>
   </div>
 </header>
 
@@ -128,23 +133,10 @@ const navItems = [
 </div>
 
 <script>
-  const header = document.getElementById('header-global');
   const openBtn = document.getElementById('btn-open-menu');
   const closeBtn = document.getElementById('btn-close-menu');
   const drawer = document.getElementById('mobile-menu-drawer');
   const navLinks = drawer?.querySelectorAll<HTMLAnchorElement>('.mobile-nav-link');
-
-  // Sticky header transition on scroll
-  window.addEventListener('scroll', () => {
-    if (!header) return;
-    if (window.scrollY > 40) {
-      header.classList.add('bg-background/95', 'backdrop-blur-md', 'shadow-xl', 'border-b', 'border-line/40', 'py-3');
-      header.classList.remove('bg-gradient-to-b', 'from-black/90', 'via-black/60', 'to-transparent', 'py-4');
-    } else {
-      header.classList.add('bg-gradient-to-b', 'from-black/90', 'via-black/60', 'to-transparent', 'py-4');
-      header.classList.remove('bg-background/95', 'backdrop-blur-md', 'shadow-xl', 'border-b', 'border-line/40', 'py-3');
-    }
-  });
 
   function openMenu() {
     if (!drawer || !openBtn) return;
@@ -152,6 +144,7 @@ const navItems = [
     drawer.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new CustomEvent('locura:menu-toggle', { detail: { open: true } }));
   }
 
   function closeMenu() {
@@ -160,6 +153,7 @@ const navItems = [
     drawer.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    window.dispatchEvent(new CustomEvent('locura:menu-toggle', { detail: { open: false } }));
   }
 
   openBtn?.addEventListener('click', openMenu);
