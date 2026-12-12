@@ -437,6 +437,8 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
                   ))}
                 </ul>
 
+                <p id="res-time-note" class="hidden text-xs text-secondary font-body mt-1.5" aria-live="polite"></p>
+
                 <span id="res-time-error" class="error-msg hidden text-xs text-[#FF8A94] font-body mt-1.5" role="alert">
                   Selecciona una hora.
                 </span>
@@ -534,6 +536,50 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
   const timeTrigger = document.getElementById('res-time-trigger') as HTMLButtonElement | null;
   const timeDisplay = document.getElementById('res-time-display');
   const timeListbox = document.getElementById('res-time-listbox');
+
+  const timeNote = document.getElementById('res-time-note');
+
+  // Horario real (config): domingo 6:00 PM a 10:00 PM. Las horas de llegada posteriores a las 10 PM
+  // (11 PM y 12 AM) no se ofrecen si la fecha elegida cae en domingo.
+  const SUNDAY_BLOCKED_TIMES = ['11 PM', '12 AM'];
+  function isSundayIso(iso: string): boolean {
+    if (!iso) return false;
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).getDay() === 0;
+  }
+  function isTimeAllowedForDate(time: string, iso: string): boolean {
+    return !(isSundayIso(iso) && SUNDAY_BLOCKED_TIMES.includes(time));
+  }
+  function setTimeNote(msg: string | null) {
+    if (!timeNote) return;
+    timeNote.textContent = msg || '';
+    timeNote.classList.toggle('hidden', !msg);
+  }
+  /** Oculta las horas fuera del horario del día elegido y limpia la hora si ya no es válida. */
+  function syncTimeOptionsWithDate() {
+    const iso = dateInput?.value || '';
+    const sunday = isSundayIso(iso);
+    timeListbox?.querySelectorAll<HTMLLIElement>('[role="option"]').forEach((opt) => {
+      const blocked = !isTimeAllowedForDate(opt.dataset.value || '', iso);
+      opt.classList.toggle('hidden', blocked);
+      opt.setAttribute('aria-disabled', blocked ? 'true' : 'false');
+    });
+    const current = timeInput?.value.trim() || '';
+    if (current && !isTimeAllowedForDate(current, iso)) {
+      if (timeInput) timeInput.value = '';
+      if (timeDisplay) {
+        timeDisplay.textContent = 'Selecciona una hora';
+        timeDisplay.classList.add('text-white/70');
+        timeDisplay.classList.remove('text-white');
+      }
+      timeListbox?.querySelectorAll('[role="option"]').forEach((o) => o.setAttribute('aria-selected', 'false'));
+      setTimeNote(`Los domingos cerramos a las 10 PM, así que la hora ${current} no está disponible. Elige otra hora.`);
+    } else if (sunday) {
+      setTimeNote('Los domingos atendemos de 6:00 PM a 10:00 PM.');
+    } else {
+      setTimeNote(null);
+    }
+  }
 
   const feedbackEl = document.getElementById('res-feedback');
 
@@ -643,7 +689,18 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
   function validateTime(): boolean {
     const val = timeInput?.value.trim() || '';
     if (!val) return setFieldError(timeTrigger, 'res-time-error', 'Selecciona una hora.');
+    if (!isTimeAllowedForDate(val, dateInput?.value || '')) {
+      return setFieldError(timeTrigger, 'res-time-error', 'Los domingos cerramos a las 10 PM. Elige una hora entre 6 PM y 10 PM.');
+    }
     return setFieldError(timeTrigger, 'res-time-error', null);
+  }
+
+  function nextVisibleOption(options: HTMLLIElement[], idx: number, dir: 1 | -1): HTMLLIElement | undefined {
+    for (let step = 1; step <= options.length; step++) {
+      const o = options[(idx + dir * step + options.length * step) % options.length];
+      if (o && !o.classList.contains('hidden')) return o;
+    }
+    return undefined;
   }
 
   function setupListbox(
@@ -658,7 +715,9 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
     const options = Array.from(listbox.querySelectorAll<HTMLLIElement>('[role="option"]'));
 
     const selectOption = (opt: HTMLLIElement) => {
+      if (opt.classList.contains('hidden') || opt.getAttribute('aria-disabled') === 'true') return;
       const value = opt.dataset.value || '';
+      if (key === 'time') setTimeNote(isSundayIso(dateInput?.value || '') ? 'Los domingos atendemos de 6:00 PM a 10:00 PM.' : null);
       hiddenInput.value = value;
       displayEl.textContent = value;
       displayEl.classList.remove('text-white/70');
@@ -677,7 +736,8 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
       if (!isOpen) {
         trigger.setAttribute('aria-expanded', 'true');
         listbox.classList.remove('hidden');
-        const current = options.find((o) => o.getAttribute('aria-selected') === 'true') || options[0];
+        const visible = options.filter((o) => !o.classList.contains('hidden'));
+        const current = visible.find((o) => o.getAttribute('aria-selected') === 'true') || visible[0];
         current?.focus();
       }
     });
@@ -704,16 +764,16 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
       opt.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown') {
           e.preventDefault();
-          options[(idx + 1) % options.length]?.focus();
+          nextVisibleOption(options, idx, 1)?.focus();
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
-          options[(idx - 1 + options.length) % options.length]?.focus();
+          nextVisibleOption(options, idx, -1)?.focus();
         } else if (e.key === 'Home') {
           e.preventDefault();
           options[0]?.focus();
         } else if (e.key === 'End') {
           e.preventDefault();
-          options[options.length - 1]?.focus();
+          options.filter((o) => !o.classList.contains('hidden')).slice(-1)[0]?.focus();
         } else if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           selectOption(opt);
@@ -784,6 +844,7 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
         renderCalendar();
         closeAllPopovers();
         validateDate();
+        syncTimeOptionsWithDate();
         dateTrigger?.focus();
       });
 
@@ -988,6 +1049,7 @@ const timeOptions = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM'];
     if (!form || !successEl) return;
     form.reset();
     [peopleInput, timeInput, dateInput].forEach((input) => { if (input) input.value = ''; });
+    syncTimeOptionsWithDate();
     const placeholders: Array<[HTMLElement | null, string]> = [
       [peopleDisplay as HTMLElement | null, 'Selecciona el número de personas'],
       [timeDisplay as HTMLElement | null, 'Selecciona una hora'],

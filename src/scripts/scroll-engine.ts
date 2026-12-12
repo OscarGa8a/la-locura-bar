@@ -280,12 +280,26 @@ function initHeaderTelemetry(): void {
   const header = document.getElementById('header-global');
   const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-  const sectionIds = navLinks
-    .map((a) => a.getAttribute('href')?.replace(/^#/, '') ?? '')
-    .filter(Boolean);
-  const sections = sectionIds
-    .map((id) => ({ id, el: document.getElementById(id) }))
-    .filter((entry): entry is { id: string; el: HTMLElement } => entry.el !== null);
+  // El orden del menú no coincide con el de la página (FAQ va después de Ubicación en el menú,
+  // y Reservas no está en el menú). Se recorren TODAS las secciones en orden del documento y
+  // cada una se asocia al enlace del menú que le corresponde; Reservas no tiene enlace, así que
+  // mientras está en pantalla no se marca ninguno.
+  const SECTION_TO_NAV: Record<string, string> = {
+    inicio: 'inicio',
+    esencia: 'inicio',
+    galeria: 'inicio',
+    experiencias: 'experiencias',
+    carta: 'carta',
+    calculadora: 'calculadora',
+    reservas: '',
+    preguntas: 'preguntas',
+    ubicacion: 'ubicacion',
+    footer: 'ubicacion',
+  };
+  const sections = Object.keys(SECTION_TO_NAV)
+    .map((id) => ({ id, nav: SECTION_TO_NAV[id], el: document.getElementById(id) }))
+    .filter((entry): entry is { id: string; nav: string; el: HTMLElement } => entry.el !== null)
+    .sort((x, y) => (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
 
   let lastProgress = -1;
   let lastScrolled = false;
@@ -308,18 +322,22 @@ function initHeaderTelemetry(): void {
     }
 
     if (sections.length) {
-      const probe = window.innerHeight * 0.36;
-      let current = sections[0].id;
-      for (const { id, el } of sections) {
+      // Línea de lectura justo debajo del header fijo (80 px) y del margen de las anclas.
+      const probe = Math.max(96, window.innerHeight * 0.3);
+      let current = sections[0]?.nav ?? '';
+      for (const { nav, el } of sections) {
         const rect = el.getBoundingClientRect();
         if (rect.top <= probe) {
-          current = id;
+          current = nav;
         }
       }
+      // Al llegar al fondo de la página, la última sección (footer → Ubicación) manda.
+      const atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atBottom && sections.length) current = sections[sections.length - 1].nav;
       if (current !== activeId) {
         activeId = current;
         navLinks.forEach((link) => {
-          const isMatch = link.getAttribute('href') === `#${activeId}`;
+          const isMatch = activeId !== '' && link.getAttribute('href') === `#${activeId}`;
           link.dataset.active = isMatch ? 'true' : 'false';
           if (isMatch) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');

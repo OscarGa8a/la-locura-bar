@@ -20,6 +20,11 @@
       const label = target.textContent?.trim() || target.getAttribute('aria-label') || '';
       const destination = target instanceof HTMLAnchorElement ? target.href : (target.getAttribute('href') || '');
 
+      // Enlaces de WhatsApp: se envía solo la base (sin ?text=...), porque el mensaje prellenado
+      // puede incluir datos del usuario. El href real del enlace no cambia.
+      const trackedDestination =
+        ctaType === 'whatsapp_calculadora' && destination ? destination.split('?')[0] : destination;
+
       // Parámetros extra: data-event-param-<nombre>="valor" (p. ej. total_estimado en la calculadora).
       // Se leen en el momento del clic, así llevan el valor real.
       const params = {};
@@ -35,7 +40,7 @@
         event: ctaType,
         location,
         label,
-        destination,
+        destination: trackedDestination,
         ...params,
       };
 
@@ -48,7 +53,7 @@
         cta_type: ctaType,
         cta_location: location,
         cta_label: label,
-        destination_url: destination,
+        destination_url: trackedDestination,
         ...params,
       });
 

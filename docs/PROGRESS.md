@@ -58,6 +58,12 @@ Reglas: sin merge ni push a `main`, sin deploy a producción, sin tocar DNS, sin
 - `destination_url` va sin los parámetros del enlace porque el texto de WhatsApp incluye el nombre del cliente (dato personal). Si Marketing lo necesita completo, hay que decidirlo.
 - Auditoría: el botón de Waze ya tenía `data-event="maps_como_llegar"` y `data-event-location="ubicacion_boton_waze"`, y en vivo empuja `conversion_click`. Todos los enlaces de WhatsApp (calculadora, FAQ, ubicación, FAB, 404) tienen `data-event`. El único control de WhatsApp sin `data-event` es el botón de envío de Reservas, que es un `<button>` y se mide desde el script del formulario (solo cuando la validación pasa). No se le puso `data-event` para no contar clics con el formulario incompleto ni duplicar el evento.
 
+## Tres detalles menores (12 dic 2026, aprobado por Oscar vía NEXUS a las 5:33 pm Bogotá)
+- Estado previo: `origin/main` y `origin/develop` seguían en c64e5c8; no hubo nada nuevo que integrar.
+- **Horario de domingo en Reservas:** el selector ofrecía 6 PM a 12 AM todos los días. Según el horario del sitio (PR #27: lunes a miércoles 6 PM–2 AM, jueves a sábado 6 PM–4 AM, domingo 6 PM–10 PM), solo el domingo quedaba fuera de rango. Ahora, si la fecha es domingo, se ocultan 11 PM y 12 AM (también se saltan con el teclado). Si ya había 11 PM o 12 AM elegida y se cambia a domingo, se limpia la hora y aparece el aviso «Los domingos cerramos a las 10 PM, así que la hora 11 PM no está disponible. Elige otra hora.»; en domingo se muestra «Los domingos atendemos de 6:00 PM a 10:00 PM.». Al enviar también se valida la hora contra el día.
+- **Menú activo al hacer scroll:** la causa era que el scroll-spy de `scroll-engine.ts` (PR #27) recorría los enlaces en el orden del menú, donde FAQ va después de Ubicación, y Reservas no está en el menú. Ahora recorre todas las secciones en el orden de la página: inicio/esencia/galería → INICIO, experiencias, carta, calculadora, reservas → ningún enlace activo (no tiene ítem en el menú), preguntas → FAQ, ubicación y footer → UBICACIÓN. La línea de lectura queda justo bajo el header (máx. entre 96 px y 30 % del alto) y al llegar al fondo se marca UBICACIÓN.
+- **`whatsapp_calculadora`:** `destination_url` se envía como `https://wa.me/573180429823`, sin `?text=`. El `href` real conserva el texto prellenado y `total_estimado` sigue igual.
+
 ## Pendiente
 - OK de Oscar recibido y lanzamiento hecho el 11 dic 2026 (ver «Lanzamiento a producción»).
 - Ajustes de espaciado finos según revisión visual de Oscar.
