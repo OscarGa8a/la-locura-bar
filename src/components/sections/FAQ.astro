@@ -60,7 +60,7 @@ const faqIconMap: Record<string, string> = {
   </div>
 
   <!-- Bottom-Left Subtle Amber Crown Watermark -->
-  <div class="absolute -bottom-2 -left-4 z-0 pointer-events-none select-none opacity-25">
+  <div data-parallax="-26" class="absolute -bottom-2 -left-4 z-0 pointer-events-none select-none opacity-25 will-change-transform">
     <img
       src="/images/v2/experiencias_crown.webp"
       alt=""
@@ -77,7 +77,7 @@ const faqIconMap: Record<string, string> = {
     <!-- Asymmetric Grid: Header (top-left desktop / top mobile), Accordions (right desktop / middle mobile), Brush CTA (bottom-left desktop / bottom mobile) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-8 items-start">
       <!-- 1. Editorial Header -->
-      <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 text-center lg:text-left relative">
+      <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 text-center lg:text-left relative" data-reveal style="--i: 0">
         <!-- Mobile Top-Right Amber Burst -->
         <svg
           class="lg:hidden absolute -top-1 right-2 w-10 h-10 text-secondary pointer-events-none"

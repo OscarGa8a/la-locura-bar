@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '../../data/siteConfig';
   aria-label="La Esencia del Parche"
 >
   <!-- Background Chalk Watermark "48" (Bottom-Left) -->
-  <div class="absolute -bottom-8 -left-8 sm:bottom-0 sm:left-0 z-0 pointer-events-none select-none opacity-30 lg:opacity-40">
+  <div data-parallax="-32" class="absolute -bottom-8 -left-8 sm:bottom-0 sm:left-0 z-0 pointer-events-none select-none opacity-30 lg:opacity-40 will-change-transform">
     <img
       src="/images/v2/esencia_chalk48.webp"
       alt=""
@@ -22,7 +22,7 @@ import { SITE_CONFIG } from '../../data/siteConfig';
   </div>
 
   <!-- Desktop Graffiti Magenta Slash (Top-Right bleeding off edge) -->
-  <div class="hidden sm:block absolute top-0 right-0 translate-x-6 lg:translate-x-10 xl:translate-x-0 z-0 pointer-events-none select-none">
+  <div data-parallax="38" class="hidden sm:block absolute top-0 right-0 translate-x-6 lg:translate-x-10 xl:translate-x-0 z-0 pointer-events-none select-none will-change-transform">
     <img
       src="/images/v2/esencia_spray_desktop.webp"
       alt=""
@@ -53,7 +53,7 @@ import { SITE_CONFIG } from '../../data/siteConfig';
     <!-- Editorial Two-Column Asymmetrical Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
       <!-- Left Column: Dominant Headline & Crown (Desktop ~58%, Mobile 1 col) -->
-      <div class="lg:col-span-7 xl:col-span-7">
+      <div class="lg:col-span-7 xl:col-span-7" data-reveal style="--i: 0">
         <!-- Eyebrow (Accessible magenta on cream) -->
         <span class="block font-body text-xs sm:text-sm font-bold tracking-[0.22em] text-accent uppercase mb-4 sm:mb-6">
           {SITE_CONFIG.esencia.eyebrow}
@@ -134,7 +134,7 @@ import { SITE_CONFIG } from '../../data/siteConfig';
       </div>
 
       <!-- Right Column: Narrative Body & Signature (Desktop ~42%) -->
-      <div class="lg:col-span-5 xl:col-span-5 lg:border-l lg:border-[#C8BEB2]/60 lg:pl-8 xl:pl-12 flex flex-col justify-center relative z-10">
+      <div class="lg:col-span-5 xl:col-span-5 lg:border-l lg:border-[#C8BEB2]/60 lg:pl-8 xl:pl-12 flex flex-col justify-center relative z-10" data-reveal style="--i: 2">
         <!-- Text Paragraph formatted with authentic line breaks matching mockup -->
         <p class="font-body text-base sm:text-lg lg:text-lg xl:text-xl text-[#211C1A] leading-relaxed mb-6 sm:mb-8 text-pretty max-w-md">
           Con amigos, en pareja<br />

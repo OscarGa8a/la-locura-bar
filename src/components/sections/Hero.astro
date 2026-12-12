@@ -15,21 +15,23 @@ const heroDesktopSrcset = '/images/real/hero-img1-960.webp 960w, /images/real/he
   <!-- Background Image: Rich photographic warmth matching mockups -->
   <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
     <!-- Foto real del bar: img1 de la galería de producción (copia local para LCP) -->
-    <picture>
-      <source media="(max-width: 768px)" srcset={heroMobileSrcset} sizes="100vw" width="640" height="1137" />
-      <img
-        src="/images/real/hero-img1-1280.webp"
-        srcset={heroDesktopSrcset}
-        sizes="100vw"
-        alt="Interior de La Locura Bar en Villavicencio con clientes viendo un partido en la pantalla gigante."
-        width="1920"
-        height="1440"
-        class="w-full h-full object-cover object-center"
-        fetchpriority="high"
-        loading="eager"
-        decoding="async"
-      />
-    </picture>
+    <div data-hero-media class="w-full h-full will-change-transform">
+      <picture>
+        <source media="(max-width: 768px)" srcset={heroMobileSrcset} sizes="100vw" width="640" height="1137" />
+        <img
+          src="/images/real/hero-img1-1280.webp"
+          srcset={heroDesktopSrcset}
+          sizes="100vw"
+          alt="Interior de La Locura Bar en Villavicencio con clientes viendo un partido en la pantalla gigante."
+          width="1920"
+          height="1440"
+          class="w-full h-full object-cover object-center"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+        />
+      </picture>
+    </div>
 
     <!-- Desktop: Left-side directional dark vignette so text contrasts while right side stays vibrant -->
     <div
@@ -47,10 +49,9 @@ const heroDesktopSrcset = '/images/real/hero-img1-960.webp 960w, /images/real/he
   </div>
 
   <!-- Content Layer: Anchored to the bottom on mobile, centered on desktop -->
-  <div class="relative z-10 max-w-7xl mx-auto w-full mt-auto md:my-auto">
+  <div data-hero-copy class="relative z-10 max-w-7xl mx-auto w-full mt-auto md:my-auto will-change-transform">
     <div class="max-w-2xl lg:max-w-3xl">
-      <!-- Indicador de horario (recuperado de producción: «EN VIVO · ABIERTO HOY»).
-           Los lunes el bar cierra: el script cambia el texto según la hora de Bogotá. -->
+      <!-- Indicador de horario: el bar abre todos los días desde las 6:00 PM -->
       <div
         class="flex items-center gap-2 w-fit px-3 py-1 mb-3 sm:mb-4 rounded-full border border-primary/80 bg-black/55 backdrop-blur-sm"
         data-open-today
@@ -110,15 +111,14 @@ const heroDesktopSrcset = '/images/real/hero-img1-960.webp 960w, /images/real/he
       </div>
     </div>
   </div>
-</section>
 
-<script>
-  // «ABIERTO HOY» solo de martes a domingo (lunes cerrado), según la hora de Bogotá.
-  const badgeText = document.querySelector<HTMLElement>('[data-open-today-text]');
-  if (badgeText) {
-    const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Bogota' }).format(new Date());
-    if (weekday === 'Mon') {
-      badgeText.textContent = 'HOY LUNES CERRADO · ABRIMOS EL MARTES 6 PM';
-    }
-  }
-</script>
+  <!-- Quiet scroll cue on desktop that fades out on first scroll -->
+  <div
+    data-hero-cue
+    aria-hidden="true"
+    class="hidden md:flex items-center gap-3 absolute bottom-7 right-10 z-10 pointer-events-none select-none"
+  >
+    <span class="font-body text-[11px] font-bold tracking-[0.26em] text-paper/75 uppercase">Desliza</span>
+    <span class="w-10 h-px bg-secondary/80"></span>
+  </div>
+</section>

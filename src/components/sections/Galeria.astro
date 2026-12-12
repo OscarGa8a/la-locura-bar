@@ -1,89 +1,150 @@
 ---
-// Galería real del bar (recuperada de producción): 5 fotos + 1 video de Cloudinary y cifras +8 / 6 / 2024.
+// Galería real del bar (5 fotos + 1 video de Cloudinary y cifras +8 / 6 / 2024)
+// Scrolltide AI Studio — Pinned Sideways Reel (patterns/reel.md)
 import { ABOUT_GALLERY } from '../../data/content';
 import { cldImage, cldSrcset, cldVideo } from '../../data/media';
 
 const stats = [
   { n: '+8', l: 'Referencias de cerveza' },
-  { n: '6', l: 'Días abiertos' },
+  { n: '7', l: 'Días abiertos' },
   { n: '2024', l: 'Año de apertura' },
 ];
 
-const gridClasses: Record<number, string> = {
-  0: 'col-span-2 row-span-2',
-  1: 'col-span-1 row-span-1',
-  2: 'col-span-1 row-span-2',
-  3: 'col-span-1 row-span-2 md:row-span-2',
-  4: 'col-span-1 row-span-1 lg:col-span-2',
-  5: 'col-span-2 row-span-1 md:col-span-1 lg:col-span-1',
-};
+const totalStr = String(ABOUT_GALLERY.length).padStart(2, '0');
 ---
 
 <section
   id="galeria"
-  class="relative bg-background text-text py-16 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-12 border-b border-line/40"
+  class="reel-stage relative bg-background text-text border-b border-line/40 h-[250svh] lg:h-[300svh]"
   aria-labelledby="galeria-title"
 >
-  <div class="max-w-7xl mx-auto">
-    <div class="mb-8 sm:mb-10 max-w-2xl">
-      <span class="block font-body text-xs sm:text-sm font-bold tracking-[0.22em] text-secondary uppercase mb-2 sm:mb-3">
-        ASÍ ES LA LOCURA
-      </span>
-      <h2 id="galeria-title" class="font-display tracking-tight leading-[0.88] uppercase text-4xl sm:text-5xl lg:text-6xl">
-        <span class="text-white">UN BAR </span><span class="text-primary">SIN PRETENSIONES.</span>
-      <span class="sr-only"> · Fotos del bar con bolirana en el Barrio Embudo, Villavicencio</span></h2>
-      <p class="font-body text-sm sm:text-base lg:text-lg text-white/80 mt-4 leading-relaxed text-pretty">
-        Somos un bar local en Villavicencio creado para disfrutar buena música, bailar, tomar cerveza fría, jugar bolirana, ver fútbol en pantalla gigante y pasarla relajado.
-      </p>
-    </div>
+  <div class="reel-pin pt-20 pb-6 sm:pt-24 sm:pb-8 lg:pt-24 lg:pb-10">
+    <!-- Subtle ambient spotlight behind focused reel zone -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-radial from-primary/[0.08] via-transparent to-transparent"
+      aria-hidden="true"
+    ></div>
 
-    <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[140px] sm:auto-rows-[170px] lg:auto-rows-[190px] gap-2 sm:gap-3 lg:gap-4" role="list">
-      {ABOUT_GALLERY.map((item) => {
-        const isVideo = item.type === 'video';
-        const thumbId = item.posterPublicId ?? item.publicId;
-        const href = isVideo ? cldVideo(item.publicId) : cldImage(item.publicId, { w: 1600 });
-        return (
-          <li class={gridClasses[item.gridPosition] ?? 'col-span-1 row-span-1'}>
-            <a
-              href={href}
-              data-lightbox="about-gallery"
-              data-type={isVideo ? 'video' : 'image'}
-              class="group relative block w-full h-full overflow-hidden rounded-xl border border-white/10 bg-surface hover:border-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors"
-              aria-label={isVideo ? `Ver video: ${item.alt}` : `Ampliar foto: ${item.alt}`}
-            >
-              <img
-                src={cldImage(thumbId, { w: 800, h: 600 })}
-                srcset={cldSrcset(thumbId, [400, 800], 0.75)}
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                alt={item.alt}
-                width="800"
-                height="600"
-                loading="lazy"
-                decoding="async"
-                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-              />
-              {isVideo && (
-                <span class="absolute inset-0 flex items-center justify-center bg-black/30" aria-hidden="true">
-                  <span class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg">
-                    <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-                  </span>
-                </span>
-              )}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-
-    <dl class="grid grid-cols-3 border-y border-white/15 mt-8 sm:mt-10">
-      {stats.map((s, i) => (
-        <div class={`py-5 sm:py-7 px-2 text-center ${i < stats.length - 1 ? 'border-r border-white/15' : ''}`}>
-          <dt class="sr-only">{s.l}</dt>
-          <dd class="font-display text-4xl sm:text-5xl lg:text-6xl text-secondary leading-none">{s.n}</dd>
-          <dd class="font-body text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-white/70 mt-2" aria-hidden="true">{s.l}</dd>
+    <div class="relative z-10 w-full flex-1 flex flex-col justify-between max-w-[1600px] mx-auto">
+      <!-- Top / Left Editorial Header + Live Scrolltide Frame Counter -->
+      <div class="px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 lg:gap-8">
+        <div class="max-w-xl">
+          <span class="block font-body text-xs sm:text-sm font-bold tracking-[0.22em] text-secondary uppercase mb-1.5 sm:mb-2">
+            ASÍ ES LA LOCURA
+          </span>
+          <h2 id="galeria-title" class="font-display tracking-tight leading-[0.88] uppercase text-4xl sm:text-5xl lg:text-6xl">
+            <span class="text-white">UN BAR </span><span class="text-primary">SIN PRETENSIONES.</span>
+            <span class="sr-only"> · Fotos del bar con bolirana en el Barrio Embudo, Villavicencio</span>
+          </h2>
+          <p class="font-body text-xs sm:text-sm lg:text-base text-white/75 mt-2.5 sm:mt-3 leading-relaxed text-pretty max-w-lg">
+            Buena música, cerveza fría, bolirana, fútbol en pantalla gigante y parche relajado en Villavicencio.
+          </p>
         </div>
-      ))}
-    </dl>
+
+        <!-- Live Scrolltide Readout (patterns/reel.md + patterns/type.md) -->
+        <div class="flex items-center justify-between lg:flex-col lg:items-end gap-2 shrink-0">
+          <p class="flex items-center gap-3 font-body text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-white/85 tabular-nums" aria-hidden="true">
+            <span>
+              <span data-reel-now class="text-secondary">01</span>
+              <span class="text-white/40"> / {totalStr}</span>
+            </span>
+            <span class="inline-block relative w-24 sm:w-32 h-[3px] bg-white/15 overflow-hidden rounded-full">
+              <span data-reel-bar class="absolute inset-0 bg-primary origin-left" style="transform: scaleX(0.06);"></span>
+            </span>
+          </p>
+          <p
+            data-reel-caption
+            aria-hidden="true"
+            class="hidden sm:block font-body text-xs text-white/60 max-w-[260px] lg:max-w-[320px] truncate text-right"
+          >
+            {ABOUT_GALLERY[0]?.alt}
+          </p>
+        </div>
+      </div>
+
+      <!-- Horizontal Pinned Reel Track -->
+      <div class="relative w-full my-auto py-4 sm:py-5 lg:py-6">
+        <ol
+          data-reel-track
+          class="reel-track gap-4 sm:gap-6 lg:gap-7 pl-5 sm:pl-8 lg:pl-[12vw] pr-8 list-none m-0"
+          role="list"
+        >
+          {ABOUT_GALLERY.map((item, idx) => {
+            const isVideo = item.type === 'video';
+            const thumbId = item.posterPublicId ?? item.publicId;
+            const href = isVideo ? cldVideo(item.publicId) : cldImage(item.publicId, { w: 1600 });
+            const num = String(idx + 1).padStart(2, '0');
+            return (
+              <li
+                data-reel-card
+                data-reel-label={item.alt}
+                class="reel-card w-[78vw] sm:w-[54vw] md:w-[44vw] lg:w-[29vw] max-w-[430px]"
+              >
+                <figure class="m-0">
+                  <a
+                    href={href}
+                    data-lightbox="about-gallery"
+                    data-type={isVideo ? 'video' : 'image'}
+                    class="group relative block w-full aspect-[4/4.3] sm:aspect-[4/4] lg:aspect-[4/4.2] overflow-hidden rounded-2xl border border-white/15 bg-surface hover:border-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors shadow-2xl shadow-black/50"
+                    aria-label={isVideo ? `Ver video: ${item.alt}` : `Ampliar foto: ${item.alt}`}
+                  >
+                    <img
+                      data-reel-img
+                      src={cldImage(thumbId, { w: 900, h: 900 })}
+                      srcset={cldSrcset(thumbId, [480, 760, 1000], 1)}
+                      sizes="(min-width: 1024px) 32vw, (min-width: 640px) 55vw, 78vw"
+                      alt={item.alt}
+                      width="900"
+                      height="900"
+                      loading="eager"
+                      fetchpriority="low"
+                      decoding="async"
+                      class="reel-img absolute inset-0 w-full h-full object-cover"
+                    />
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden="true"></div>
+
+                    <!-- Frame number tag -->
+                    <span
+                      class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-sm border border-white/15 font-body text-[11px] font-bold tracking-[0.2em] text-secondary tabular-nums"
+                      aria-hidden="true"
+                    >
+                      {num} {isVideo ? '· VIDEO' : '· REAL'}
+                    </span>
+
+                    {isVideo && (
+                      <span class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                        <span class="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-xl shadow-primary/30 transition-transform duration-200 group-hover:scale-110">
+                          <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                        </span>
+                      </span>
+                    )}
+
+                    <figcaption class="pointer-events-none absolute bottom-3 inset-x-3.5 flex items-end justify-between gap-2">
+                      <span class="font-body text-xs sm:text-sm font-medium text-white/95 line-clamp-2 leading-snug">
+                        {item.alt}
+                      </span>
+                    </figcaption>
+                  </a>
+                </figure>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <!-- Compact Stats Strip inside pinned stage (tabular-nums) -->
+      <div class="px-5 sm:px-8 lg:px-12">
+        <dl class="grid grid-cols-3 border-y border-white/15">
+          {stats.map((s, i) => (
+            <div class={`py-3 sm:py-4 px-2 text-center ${i < stats.length - 1 ? 'border-r border-white/15' : ''}`}>
+              <dt class="sr-only">{s.l}</dt>
+              <dd class="font-display text-3xl sm:text-4xl lg:text-5xl text-secondary leading-none tabular-nums">{s.n}</dd>
+              <dd class="font-body text-[10px] sm:text-xs font-bold tracking-[0.16em] uppercase text-white/70 mt-1.5" aria-hidden="true">{s.l}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 
